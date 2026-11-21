@@ -1,0 +1,680 @@
+{
+  "all_checks_passed": true,
+  "original_model_runs": 456,
+  "new_crop_model_runs": 108,
+  "new_domain_configurations": 60,
+  "domain_stress_evaluations": 72,
+  "new_model_runs": 168,
+  "total_model_runs": 624,
+  "checked_runs": [
+    {
+      "category": "candle",
+      "seed": 0,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 1,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 2,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "candle",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "method": "crops",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 1,
+      "method": "crops",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 2,
+      "method": "crops",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 160
+    },
+    {
+      "category": "capsules",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 160
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 1,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 2,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "cashew",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 1,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 2,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "chewinggum",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 1,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 2,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "fryum",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "macaroni1",
+      "seed": 0,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 1,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 2,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "macaroni1",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 0,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 1,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 2,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "macaroni2",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 0,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 1,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 2,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "pcb1",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 0,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 1,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 2,
+      "method": "crops",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 200
+    },
+    {
+      "category": "pcb2",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 200
+    },
+    {
+      "category": "pcb3",
+      "seed": 0,
+      "method": "crops",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 1,
+      "method": "crops",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 2,
+      "method": "crops",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 201
+    },
+    {
+      "category": "pcb3",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 0,
+      "method": "crops",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 1,
+      "method": "crops",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 2,
+      "method": "crops",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 201
+    },
+    {
+      "category": "pcb4",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 201
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 1,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 1,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 1,
+      "method": "bankonly",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 2,
+      "method": "crops",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 2,
+      "method": "fixedbank",
+      "n": 150
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 2,
+      "method": "bankonly",
+      "n": 150
+    }
+  ],
+  "paired_score_monotonicity_checked": true,
+  "normal_only_calibration_and_disjoint_references": true,
+  "image_metrics_recomputed": true,
+  "pixel_metric_precision": "FP32 headline metrics; archived FP16 maps for display",
+  "gallery_cases": 48,
+  "visually_reviewed_errors": 24,
+  "all_gallery_links_resolve": true,
+  "calibration_evaluations": 28800,
+  "runtime_rows_verified": 36,
+  "code_sha256": {
+    "run_crop_study.py": "12bda2df8541b052ce93811ffa9c866815fa448318d4abe442e5f5aa11383254",
+    "run_crop_ablation.py": "dfb3a53606cfd6e18f34d59931d9170e15e84da649ac69a1afa16c4784a4323a",
+    "final_analysis.py": "2577e11c62ba0d73d14efeff0f4f8b49d975c3fd03f8a7904d67d82b741a5d05",
+    "final_visuals.py": "166f1a0953d049c61448b4062c59f96acd2e944c044783c27971a233dc173d95",
+    "build_final_report.py": "31df8d72c35d4c0bd9ca6663293459c187671985313816e1490e7c22d6d5024a",
+    "audit_final_study.py": "6c7a02b167666e1d37de7c7867b5400b09bbd8a4c3723e8e096f05f1365227ee",
+    "domain_robustness.py": "a9a81b2fe755f84f0e04573b11a0be99181cf4cc88561c5709fd65b8ac18c4fc",
+    "plot_inspection_pipeline.py": "7ba5f5d14ea945b84244a8580a3f0748b41a3ea28ca6e39553942b9cb07efb98",
+    "plot_model_architecture.py": "45e4164b835444f7c8dfbd1dfa386fe44aae9c399d3fe238634b9918eb1b423b"
+  },
+  "source_notice": "VisA, Zou et al. ECCV 2022, CC BY 4.0"
+}

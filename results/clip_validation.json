@@ -1,0 +1,26 @@
+{
+  "official_single_vs_batched_max_abs_score_error": 0.00023287534713745117,
+  "saved_results_vs_reinference_max_abs_error": 0.0,
+  "images_checked": 6,
+  "checkpoint_training_data": "MVTec AD",
+  "test_category": "cashew",
+  "input_size": 448,
+  "score_tolerance": 0.001,
+  "checked_batch_scores": [
+    0.9666199088096619,
+    0.9415830969810486,
+    0.9416248202323914,
+    0.958259642124176,
+    0.9610558748245239,
+    0.9516938328742981
+  ],
+  "official_single_scores": [
+    0.966494083404541,
+    0.9415410161018372,
+    0.9413919448852539,
+    0.9581546187400818,
+    0.9610304236412048,
+    0.9516214728355408
+  ],
+  "note": "Exact upstream test.py image-score expression at batch size 1. Tolerance allows FP32 GPU kernel accumulation differences across batch shapes; no hyperparameter changes."
+}

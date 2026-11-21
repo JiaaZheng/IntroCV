@@ -1,0 +1,9 @@
+{
+  "category": "cashew",
+  "score": 0.18919481337070465,
+  "threshold": 0.16067272424697876,
+  "is_anomaly": true,
+  "source_id": "cashew/Data/Images/Anomaly/000.JPG",
+  "ground_truth_label": 1,
+  "benchmark_score_abs_error": 0.00010378658771514893
+}

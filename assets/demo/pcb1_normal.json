@@ -1,0 +1,9 @@
+{
+  "category": "pcb1",
+  "score": 0.10212185233831406,
+  "threshold": 0.1682365983724594,
+  "is_anomaly": false,
+  "source_id": "pcb1/Data/Images/Normal/0107.JPG",
+  "ground_truth_label": 0,
+  "benchmark_score_abs_error": 1.2293457984924316e-05
+}

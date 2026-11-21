@@ -1,0 +1,25 @@
+{
+  "expected_runs": 456,
+  "verified_runs": 456,
+  "method_counts": {
+    "dino_last": 156,
+    "template": 36,
+    "autoencoder": 36,
+    "dino_random25": 36,
+    "dino_coreset": 36,
+    "dino_multi": 36,
+    "dino_nomask": 36,
+    "dino_norotation": 36,
+    "dino_clip_fusion": 36,
+    "anomalyclip": 12
+  },
+  "errors": [],
+  "all_checks_passed": true,
+  "anomalous_masks_empty_after_nearest_resize_256": [],
+  "storage_paths": {
+    "datasets": "datasets",
+    "weights": "weights",
+    "cache": "cache",
+    "runs": "runs"
+  }
+}

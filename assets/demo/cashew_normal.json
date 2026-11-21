@@ -1,0 +1,9 @@
+{
+  "category": "cashew",
+  "score": 0.11024367809295654,
+  "threshold": 0.16067272424697876,
+  "is_anomaly": false,
+  "source_id": "cashew/Data/Images/Normal/023.JPG",
+  "ground_truth_label": 0,
+  "benchmark_score_abs_error": 6.884336471557617e-06
+}

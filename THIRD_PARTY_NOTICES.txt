@@ -1,0 +1,32 @@
+This course project integrates third-party research software and data.
+
+AnomalyDINO: Simon Damm, Mike Laszkiewicz, Johannes Lederer, Asja Fischer.
+WACV 2025. Official source: https://github.com/dammsi/AnomalyDINO
+Source license: Apache-2.0. Exact revision in configs/provenance.json.
+
+AnomalyCLIP: Qihang Zhou, Guansong Pang, Yu Tian, Shibo He, Jiming Chen.
+ICLR 2024. Official source: https://github.com/zqhang/AnomalyCLIP
+Source license: MIT. We use the MVTec-trained checkpoint designated for VisA.
+
+DINOv2: Oquab et al., TMLR 2024.
+Official source: https://github.com/facebookresearch/dinov2 (Apache-2.0).
+
+CLIP: Radford et al., ICML 2021.
+Official base-weight source: https://github.com/openai/CLIP (MIT).
+
+VisA: Yang Zou, Jongheon Jeong, Latha Pemula, Dongqing Zhang, Onkar Dabeer.
+SPot-the-Difference Self-Supervised Pre-Training for Anomaly Detection and Segmentation, ECCV 2022.
+Official source: https://github.com/amazon-science/spot-diff
+Dataset registry: https://registry.opendata.aws/visa/
+Data license: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The representative images, masks, overlays and recorded examples in this delivery derive from VisA.
+We resize images, binarize/resize defect masks, and overlay model-generated heatmaps.
+We do not claim ownership of the original product photographs or defect annotations.
+
+CVPR author kit: https://github.com/cvpr-org/author-kit
+The report source retains the official style and bibliography style files and their original headers.
+
+FFmpeg is invoked through the imageio-ffmpeg package for local video encoding.
+Its binary and licenses stay in the installed software distribution; the source ZIP does not bundle it.
+
+Existing algorithms, pretrained models, PCA masking, coreset selection and feature fusion are not presented as new inventions.

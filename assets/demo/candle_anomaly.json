@@ -1,0 +1,9 @@
+{
+  "category": "candle",
+  "score": 0.1660788208246231,
+  "threshold": 0.1881556510925293,
+  "is_anomaly": false,
+  "source_id": "candle/Data/Images/Anomaly/000.JPG",
+  "ground_truth_label": 1,
+  "benchmark_score_abs_error": 6.115436553955078e-05
+}

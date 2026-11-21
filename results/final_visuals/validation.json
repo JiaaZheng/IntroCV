@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "unique_test_images": 2162,
+  "reference_selections": 3,
+  "gallery_cases": 48,
+  "actual_error_cases": 24,
+  "calibration_rows": 28800,
+  "auroc_constant_within_fixed_score_runs": true,
+  "matched_ids_and_references": true
+}

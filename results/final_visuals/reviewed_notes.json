@@ -1,0 +1,338 @@
+{
+  "candle/Data/Images/Anomaly/025.JPG": {
+    "observation": "The annotated chipped rim has a bright local response; the image is correctly rejected. Other unannotated candle regions also respond.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "candle/Data/Images/Normal/0797.JPG": {
+    "observation": "All four candles are annotation-normal. Weak rim/wick responses exist, but the image stays below its image threshold.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "candle/Data/Images/Normal/0427.JPG": {
+    "observation": "Strong responses appear on the surface and rim of an annotation-normal candle, especially the lower-right instance.",
+    "hypothesis": "Normal appearance coverage and threshold transfer are plausible contributors. This image does not establish a causal effect of lighting or pose.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "candle/Data/Images/Anomaly/033.JPG": {
+    "observation": "The annotation is a thin vertical mark on the upper-left candle; its response is weak compared with surrounding normal-looking candle regions.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "capsules/Data/Images/Anomaly/082.JPG": {
+    "observation": "The annotated right-side capsule has a clear local response, although the binary map covers only part of its annotation.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "capsules/Data/Images/Normal/294.JPG": {
+    "observation": "The capsules and their gaps produce weak responses, without a positive whole-image decision.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "capsules/Data/Images/Normal/303.JPG": {
+    "observation": "A bright response occurs in the gray gap between capsule ends; the dataset labels this image as normal.",
+    "hypothesis": "Background leakage is a plausible contributor. Compare masking and expanded normal views; the visible hotspot alone does not establish a physical cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "capsules/Data/Images/Anomaly/034.JPG": {
+    "observation": "A very small dot on a capsule is visible in the native detail but produces little response in the displayed map.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "cashew/Data/Images/Anomaly/084.JPG": {
+    "observation": "A thin annotated line on the lower-right surface overlaps a strong response. Additional normal-looking surface regions are also highlighted.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "cashew/Data/Images/Normal/400.JPG": {
+    "observation": "A local response occurs on the upper-right surface, but the annotation-normal image remains below the image threshold.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "cashew/Data/Images/Normal/367.JPG": {
+    "observation": "The unannotated normal surface attracts a high response; the image score is only slightly above its image threshold.",
+    "hypothesis": "Normal appearance coverage and threshold transfer are plausible contributors. This image does not establish a causal effect of lighting or pose.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "cashew/Data/Images/Anomaly/063.JPG": {
+    "observation": "The tiny annotated dark spot has a local response covering its mask, yet the whole-image score remains below the image threshold.",
+    "hypothesis": "Local pixel response and image-level rejection are different decisions. Pooling and the image calibration threshold can still leave this defect below the rejection threshold.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "chewinggum/Data/Images/Anomaly/065.JPG": {
+    "observation": "The annotated elongated surface marks overlap strong local responses and the image is correctly rejected.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "chewinggum/Data/Images/Normal/166.JPG": {
+    "observation": "Weak responses occur near the top edge and surface, without an image-level false alarm.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "chewinggum/Data/Images/Normal/342.JPG": {
+    "observation": "A smooth-looking region near the right side has a bright response although this image has no defect annotation.",
+    "hypothesis": "Normal appearance coverage and threshold transfer are plausible contributors. This image does not establish a causal effect of lighting or pose.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "chewinggum/Data/Images/Anomaly/033.JPG": {
+    "observation": "Small annotations near the product corners have weak and incomplete responses; the whole-image decision remains normal.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "fryum/Data/Images/Anomaly/089.JPG": {
+    "observation": "The rough annotated central surface overlaps a strong response; most annotated pixels are above the display pixel threshold.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "fryum/Data/Images/Normal/487.JPG": {
+    "observation": "The wheel-like contour has weak local responses while the annotation-normal image is correctly accepted.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "fryum/Data/Images/Anomaly/090.JPG": {
+    "observation": "The annotated narrow mark beside an opening has some local response, but its image score remains below the threshold.",
+    "hypothesis": "Local pixel response and image-level rejection are different decisions. Pooling and the image calibration threshold can still leave this defect below the rejection threshold.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "fryum/Data/Images/Anomaly/095.JPG": {
+    "observation": "Sparse annotations along the right-side surface have weak, incomplete responses and the image is missed.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "macaroni1/Data/Images/Anomaly/030.JPG": {
+    "observation": "The annotated dark spot on the lower-right piece is strongly highlighted; this baseline success becomes a miss in the crop variant.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "macaroni1/Data/Images/Normal/0261.JPG": {
+    "observation": "Small responses occur near contours and the gap below a piece, without an image-level false alarm.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "macaroni1/Data/Images/Normal/0688.JPG": {
+    "observation": "A strong response extends into the green gap below the upper-left normal pasta piece.",
+    "hypothesis": "Background leakage is a plausible contributor. Compare masking and expanded normal views; the visible hotspot alone does not establish a physical cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "macaroni1/Data/Images/Anomaly/017.JPG": {
+    "observation": "The annotated notch at the top of the upper-left piece has a weak response despite being visible in the native detail.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "macaroni2/Data/Images/Anomaly/009.JPG": {
+    "observation": "A compact annotated surface patch has a bright response; this baseline success becomes a miss in the crop variant.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "macaroni2/Data/Images/Normal/0648.JPG": {
+    "observation": "Contour responses remain below the image threshold for this annotation-normal arrangement.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "macaroni2/Data/Images/Anomaly/086.JPG": {
+    "observation": "The thin annotated surface lines have no thresholded pixel coverage in the saved response map.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb1/Data/Images/Anomaly/081.JPG": {
+    "observation": "The annotated region near the upper board edge overlaps a bright local response and is detected.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb1/Data/Images/Normal/0844.JPG": {
+    "observation": "The components and board edges show weak responses while the normal board is accepted.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb1/Data/Images/Normal/0920.JPG": {
+    "observation": "The strongest response lies on a dark background mark just outside the left board edge; the image is annotation-normal.",
+    "hypothesis": "Background leakage is a plausible contributor. Compare masking and expanded normal views; the visible hotspot alone does not establish a physical cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb1/Data/Images/Anomaly/025.JPG": {
+    "observation": "The annotated component/solder region has a visible local response covering much of its mask, but the image score remains too low.",
+    "hypothesis": "Local pixel response and image-level rejection are different decisions. Pooling and the image calibration threshold can still leave this defect below the rejection threshold.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb2/Data/Images/Anomaly/024.JPG": {
+    "observation": "The annotated component region is highlighted and the image is correctly rejected.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb2/Data/Images/Normal/0684.JPG": {
+    "observation": "Normal component and edge responses remain below the image threshold.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb2/Data/Images/Normal/0024.JPG": {
+    "observation": "A dark background mark beside the right board edge attracts a strong response in an annotation-normal image.",
+    "hypothesis": "Background leakage is a plausible contributor. Compare masking and expanded normal views; the visible hotspot alone does not establish a physical cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb2/Data/Images/Anomaly/038.JPG": {
+    "observation": "The narrow component-region annotation receives little thresholded response and the image is missed.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb3/Data/Images/Anomaly/004.JPG": {
+    "observation": "The annotated right-hand device region produces a large bright response and is detected.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb3/Data/Images/Normal/0024.JPG": {
+    "observation": "The right-hand devices and board edges have modest responses without a false image decision.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb3/Data/Images/Normal/0804.JPG": {
+    "observation": "The normal right-hand black device is strongly highlighted despite the image having no defect annotation.",
+    "hypothesis": "Normal appearance coverage and threshold transfer are plausible contributors. This image does not establish a causal effect of lighting or pose.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb3/Data/Images/Anomaly/068.JPG": {
+    "observation": "The annotated region near the left connector has a weak response and only partial thresholded coverage.",
+    "hypothesis": "Weak local contrast at the patch grid is consistent with limited spatial detail or feature sensitivity. Crop and masking comparisons test related interventions without proving a unique cause.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb4/Data/Images/Anomaly/098.JPG": {
+    "observation": "The annotated connector region is highlighted, but the thresholded map covers only part of its extent.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb4/Data/Images/Normal/0457.JPG": {
+    "observation": "Normal board and connector details have low responses, yielding a correct normal decision.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb4/Data/Images/Normal/0552.JPG": {
+    "observation": "A strong response appears at the upper board boundary even though this image is annotation-normal.",
+    "hypothesis": "Normal appearance coverage and threshold transfer are plausible contributors. This image does not establish a causal effect of lighting or pose.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pcb4/Data/Images/Anomaly/088.JPG": {
+    "observation": "The annotated connector-region defect occupies over 3% of the image, yet most of that region is weakly highlighted and the image is missed.",
+    "hypothesis": "This is a structural-region miss, not simply a tiny-defect example. Descriptor sensitivity and the operating threshold both need investigation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pipe_fryum/Data/Images/Anomaly/084.JPG": {
+    "observation": "The annotated elongated surface mark overlaps a strong response and is correctly detected.",
+    "hypothesis": "Useful local feature contrast supports detection here. Additional hotspots and imperfect coverage mean that image-level success should not be equated with precise segmentation.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pipe_fryum/Data/Images/Normal/239.JPG": {
+    "observation": "The normal textured surface has low response apart from a small hotspot; the whole image is accepted.",
+    "hypothesis": "The current reference bank and threshold accommodate this normal appearance. Local pixel alarms can coexist with a correct whole-image decision.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pipe_fryum/Data/Images/Normal/400.JPG": {
+    "observation": "A bright elongated response occurs on the normal surface without a defect annotation.",
+    "hypothesis": "Normal appearance coverage and threshold transfer are plausible contributors. This image does not establish a causal effect of lighting or pose.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "pipe_fryum/Data/Images/Anomaly/050.JPG": {
+    "observation": "The small annotated spot has a response covering its mask, but its image score remains below the image threshold.",
+    "hypothesis": "Local pixel response and image-level rejection are different decisions. Pooling and the image calibration threshold can still leave this defect below the rejection threshold.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  },
+  "candle/Data/Images/Normal/0214.JPG": {
+    "observation": "Strong responses appear near normal wick and surface regions, including the upper-left candle.",
+    "hypothesis": "Normal appearance coverage and threshold transfer are plausible contributors. This image does not establish a causal effect of lighting or pose.",
+    "reviewed": true,
+    "review_basis": "Assistant visual inspection of generated input, annotation, response, binary prediction and native-detail panels.",
+    "interpretation_limit": "Observed symptom and plausible mechanism; not a confirmed physical cause."
+  }
+}

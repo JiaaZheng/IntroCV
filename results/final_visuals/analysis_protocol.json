@@ -1,0 +1,19 @@
+{
+  "baseline": "AnomalyDINO last layer; 8 references; reference selections 0,1,2",
+  "visual_cases": "Selection 0; actual held-out predictions, all 12 categories",
+  "calibration_repeats": 200,
+  "calibration_sizes": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "resampling": "Nested subsets without replacement within the existing 64 normals; fixed scores/bank/test set",
+  "uncertainty": "Calibration-draw SD is not uncertainty on a new population; 64-image draw SD is zero by construction",
+  "quantile_limit": "For n=8/16 the corrected 95th-percentile index exceeds n and the existing rule clips to the sample maximum; no exact 5% guarantee",
+  "test_labels": "Evaluation, post-hoc case selection and defect-size stratification only; never inference or threshold fitting",
+  "size_bins": "Area of GT defect / image at declared 256px evaluation; pooled recall per seed, then mean/SD across selections",
+  "display_maps": "Archived FP16 maps; pixel diagnostics have rounding differences from FP32 headline metrics",
+  "paired_comparison": "Each method uses its own normal-calibrated threshold; report rescued AND newly missed defects and false alarms",
+  "dataset": "VisA, Zou et al. ECCV 2022, CC BY 4.0"
+}

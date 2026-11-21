@@ -1,0 +1,10 @@
+{
+  "AnomalyCLIP": "3911738c0867544f545a076ad78f3f11d9ecbfdf",
+  "AnomalyDINO": "dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0",
+  "dinov2": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "spot-diff": "2a692ab575001cbde74d402d897a7286086c6199",
+  "dinov2_weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "clip_weight_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "anomalyclip_prompt_sha256": "415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4",
+  "cvpr-author-kit": "a2369342011145be8c85e5ad21a9b61f9fa53473"
+}

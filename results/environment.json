@@ -1,0 +1,22 @@
+{
+  "torch": "2.11.0",
+  "torchvision": "0.26.0",
+  "numpy": "2.3.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "opencv-python": "4.11.0.86",
+  "matplotlib": "3.11.2",
+  "Pillow": "13.0.0",
+  "pandas": "3.1.1",
+  "tifffile": "2026.11.12",
+  "faiss-cpu": "1.16.0",
+  "python": "3.12.3",
+  "gpu": [
+    "NVIDIA GeForce RTX 4090, 49140 MiB, 580.178.04",
+    "NVIDIA GeForce RTX 4090, 49140 MiB, 580.178.04",
+    "NVIDIA GeForce RTX 4090, 49140 MiB, 580.178.04",
+    "NVIDIA GeForce RTX 4090, 49140 MiB, 580.178.04"
+  ],
+  "final_environment_self_contained": true,
+  "environment": "isolated project virtual environment"
+}

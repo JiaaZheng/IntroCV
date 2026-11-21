@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pcb3/Data/Images/Anomaly/026.JPG",
+    "before": "FN",
+    "after": "TP",
+    "selection": "Median absolute change in score/threshold ratio within this paired transition; illustrative, not a random sample"
+  },
+  {
+    "id": "macaroni1/Data/Images/Normal/0964.JPG",
+    "before": "TN",
+    "after": "FP",
+    "selection": "Median absolute change in score/threshold ratio within this paired transition; illustrative, not a random sample"
+  },
+  {
+    "id": "capsules/Data/Images/Anomaly/038.JPG",
+    "before": "TP",
+    "after": "FN",
+    "selection": "Median absolute change in score/threshold ratio within this paired transition; illustrative, not a random sample"
+  },
+  {
+    "id": "capsules/Data/Images/Normal/011.JPG",
+    "before": "FP",
+    "after": "TN",
+    "selection": "Median absolute change in score/threshold ratio within this paired transition; illustrative, not a random sample"
+  }
+]

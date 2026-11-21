@@ -1,0 +1,37 @@
+/self/
+# Local runtime and downloaded third-party sources
+.venv/
+vendor/
+artifacts
+.env
+.env.*
+!.env.example
+# Python, editors, operating-system metadata
+__pycache__/
+.pytest_cache/
+*.py[cod]
+._*
+.DS_Store
+.idea/
+.vscode/
+# Large learned artifacts and datasets never belong in Git
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.tar
+*.tar.gz
+*.zip
+*.bundle
+*.aiff
+*.wav
+# Compilation and disposable render outputs
+report/*.aux
+report/*.out
+report/*.log
+report/*.blg
+report/*.bbl
+report/*.synctex.gz

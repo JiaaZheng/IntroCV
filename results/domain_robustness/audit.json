@@ -1,0 +1,451 @@
+{
+  "all_checks_passed": true,
+  "verified_stress_runs": 72,
+  "clean_runs_reused": 36,
+  "covered_categories": 12,
+  "covered_domains": 3,
+  "seeds": 3,
+  "legacy_stress_runs_reproduced": 12,
+  "newly_covered_configurations": 60,
+  "total_distinct_project_configurations": 624,
+  "identical_test_ids": true,
+  "disjoint_normal_calibration": true,
+  "clean_thresholds_unchanged": true,
+  "legacy_parity": [
+    {
+      "category": "candle",
+      "seed": 0,
+      "condition": "dark",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "candle",
+      "seed": 0,
+      "condition": "blur",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "condition": "dark",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "condition": "blur",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "condition": "dark",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "condition": "blur",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "condition": "dark",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "condition": "blur",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "condition": "dark",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "condition": "blur",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "condition": "dark",
+      "max_score_difference": 0.0
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "condition": "blur",
+      "max_score_difference": 0.0
+    }
+  ],
+  "checked_runs": [
+    {
+      "category": "candle",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "candle",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "candle",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "candle",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "candle",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "candle",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "capsules",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "capsules",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "capsules",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "capsules",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "cashew",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "cashew",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "cashew",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "cashew",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "chewinggum",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "chewinggum",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "chewinggum",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "chewinggum",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "fryum",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "fryum",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "fryum",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "fryum",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "macaroni1",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "macaroni1",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "macaroni1",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "macaroni1",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "macaroni1",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "macaroni1",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "macaroni2",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "macaroni2",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "macaroni2",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "macaroni2",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "macaroni2",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "macaroni2",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb1",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb1",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb1",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb1",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb1",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb1",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb2",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb2",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb2",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb2",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb2",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb2",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb3",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb3",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb3",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb3",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb3",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb3",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb4",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb4",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb4",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb4",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "pcb4",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "pcb4",
+      "seed": 2,
+      "condition": "blur"
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "condition": "dark"
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "condition": "blur"
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 1,
+      "condition": "dark"
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 1,
+      "condition": "blur"
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 2,
+      "condition": "dark"
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 2,
+      "condition": "blur"
+    }
+  ],
+  "source_sha256": "b3d234b7b20ed9ccecde39e212ce0827fc7a7b46f59e5ae68fae6f5c25b2b11b"
+}

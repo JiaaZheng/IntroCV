@@ -1,0 +1,10 @@
+{
+  "upstream_batched_feature_max_abs_error": 0.0,
+  "torch_vs_faiss_cosine_distance_max_abs_error": 2.8312206268310547e-07,
+  "patch_grid": [
+    32,
+    32
+  ],
+  "backbone_frozen": true,
+  "note": "FP32, TF32 disabled; same image geometry; compares actual upstream symbols, not a duplicate implementation."
+}

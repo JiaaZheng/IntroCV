@@ -1,0 +1,62 @@
+[
+  {
+    "stem": "cashew_normal",
+    "category": "cashew",
+    "score": 0.11024367809295654,
+    "threshold": 0.16067272424697876,
+    "is_anomaly": false,
+    "source_id": "cashew/Data/Images/Normal/023.JPG",
+    "ground_truth_label": 0,
+    "benchmark_score_abs_error": 6.884336471557617e-06
+  },
+  {
+    "stem": "cashew_anomaly",
+    "category": "cashew",
+    "score": 0.18919481337070465,
+    "threshold": 0.16067272424697876,
+    "is_anomaly": true,
+    "source_id": "cashew/Data/Images/Anomaly/000.JPG",
+    "ground_truth_label": 1,
+    "benchmark_score_abs_error": 0.00010378658771514893
+  },
+  {
+    "stem": "candle_normal",
+    "category": "candle",
+    "score": 0.12860126793384552,
+    "threshold": 0.1881556510925293,
+    "is_anomaly": false,
+    "source_id": "candle/Data/Images/Normal/0790.JPG",
+    "ground_truth_label": 0,
+    "benchmark_score_abs_error": 0.0008013248443603516
+  },
+  {
+    "stem": "candle_anomaly",
+    "category": "candle",
+    "score": 0.1660788208246231,
+    "threshold": 0.1881556510925293,
+    "is_anomaly": false,
+    "source_id": "candle/Data/Images/Anomaly/000.JPG",
+    "ground_truth_label": 1,
+    "benchmark_score_abs_error": 6.115436553955078e-05
+  },
+  {
+    "stem": "pcb1_normal",
+    "category": "pcb1",
+    "score": 0.10212185233831406,
+    "threshold": 0.1682365983724594,
+    "is_anomaly": false,
+    "source_id": "pcb1/Data/Images/Normal/0107.JPG",
+    "ground_truth_label": 0,
+    "benchmark_score_abs_error": 1.2293457984924316e-05
+  },
+  {
+    "stem": "pcb1_anomaly",
+    "category": "pcb1",
+    "score": 0.12491775304079056,
+    "threshold": 0.1682365983724594,
+    "is_anomaly": false,
+    "source_id": "pcb1/Data/Images/Anomaly/000.JPG",
+    "ground_truth_label": 1,
+    "benchmark_score_abs_error": 2.602487802505493e-05
+  }
+]

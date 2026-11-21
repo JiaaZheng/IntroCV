@@ -1,0 +1,33 @@
+{
+  "domains": {
+    "Single objects": [
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "Multiple instances": [
+      "candle",
+      "capsules",
+      "macaroni1",
+      "macaroni2"
+    ],
+    "PCBs": [
+      "pcb1",
+      "pcb2",
+      "pcb3",
+      "pcb4"
+    ]
+  },
+  "domain_status": "Explicit analysis groups, not official ground-truth domain labels",
+  "dataset": "VisA only; no additional evaluation dataset downloaded",
+  "method": "Global DINO baseline; frozen backbone, 8 references, selections 0/1/2",
+  "conditions": {
+    "clean": "unchanged",
+    "dark": "RGB intensity x0.65",
+    "blur": "Gaussian sigma=1.5 at model input resolution"
+  },
+  "thresholds": "Original clean calibration, fixed across all test conditions; references and calibration never corrupted",
+  "averaging": "Four categories equally weighted within domain and seed; mean/sample SD across three reference selections",
+  "limitations": "Synthetic shifts, not real captures. Each category retains its own normal references. Not unseen-category or shared-memory transfer. Crop variant compared by domain on clean data only."
+}

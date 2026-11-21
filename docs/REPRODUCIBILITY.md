@@ -1,0 +1,49 @@
+# Reproducing the inspection experiments
+
+## Environment, data and weights
+
+Use Linux, Python 3.12, `uv`, and a CUDA-enabled PyTorch installation compatible with the NVIDIA driver. The [runtime dependencies](../requirements.txt) are installation inputs. The [version record](../requirements.lock.txt) describes the environment used for the reported runs.
+
+From the project root:
+
+```bash
+bash scripts/bootstrap.sh
+.venv/bin/python -m pytest tests -q
+```
+
+The bootstrap script checks out the pinned upstream implementations, downloads VisA and the DINOv2 and CLIP base weights, installs dependencies, and prepares the category manifests. It takes the AnomalyCLIP prompt checkpoint from the pinned release. Source revisions and weight checksums are in [provenance](../configs/provenance.json). Set `CV_STORAGE` before setup and export the same value for subsequent commands to use an external disk. The default is `artifacts/` under the project root.
+
+| Resource | Path relative to the storage directory |
+| --- | --- |
+| VisA archive and original images/masks | `datasets/VisA_20220922.tar`, `datasets/VisA_raw/` |
+| Frozen DINOv2 ViT-S/14 | `weights/dinov2_vits14_pretrain.pth` |
+| CLIP vision-language backbone | `weights/clip/ViT-L-14-336px.pt` |
+| MVTec-trained prompt weights for VisA evaluation | `weights/AnomalyCLIP/9_12_4_multiscale_visa/epoch_15.pth` |
+| Normal bank features and original model runs | `cache/dinov2/`, `runs/` |
+| Crop caches, predictions and domain stress runs | `final_studies/crops_v1/`, `final_studies/domain_robustness/` |
+
+## Execution order
+
+1. Run `bash scripts/run_all.sh` to prepare the original 456 configurations. The scheduler assigns classes to four GPUs. A single-category DINO example is in the [project README](../README.md). The compact autoencoder is trained only on normal reference images.
+2. Run `bash scripts/run_final_study.sh` to evaluate the crop extension, its controls and the all-category domain tests. The full suite contains 624 distinct configurations. The 72 shifted configurations include 12 repeated evaluations from the original suite.
+3. To reuse completed inference, run `bash scripts/run_final_study.sh --reuse-runs`. This requires the original image data, per-image predictions and feature caches. It regenerates analyses and both method diagrams. The architecture diagram recomputes the selected example's nearest-neighbor distances from cached features on CPU.
+
+Individual verification commands in the configured environment:
+
+```bash
+.venv/bin/python -m introcv.audit_results
+.venv/bin/python -m introcv.audit_final_study
+```
+
+Image and pixel metrics use FP32 predictions. Saved display maps use FP16. Each category has a separate set of 64 normal calibration images. The three reference selections quantify variation across the chosen reference sets. Full definitions are in the [protocol](PROTOCOL.md).
+
+## Report-only checkout
+
+Open the [report](../report/main.pdf), [casebook](../results/final_visuals/Final_Visual_Casebook.pdf), and published tables directly. With pandas and matplotlib installed, the following commands rebuild the source from those tables and compile the PDF. Model weights, original VisA images, and the GPU runtime are unnecessary for this step.
+
+```bash
+python -m introcv.build_final_report
+SOURCE_DATE_EPOCH=0 tectonic report/main.tex
+```
+
+For typesetting alone, the second command uses the committed LaTeX source and figures. The [demo instructions](../assets/demo/README.md) describe live inspection and reproducing the demonstration package.

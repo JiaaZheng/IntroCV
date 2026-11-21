@@ -1,0 +1,22 @@
+# Install a CUDA-enabled PyTorch wheel compatible with the target GPU first.
+torch>=2.7
+torchvision>=0.22
+numpy>=2.0
+scipy
+scikit-learn
+opencv-python==4.11.0.86
+matplotlib
+Pillow
+pandas
+PyYAML
+tifffile
+tqdm
+faiss-cpu
+ftfy
+regex
+pytest
+thop
+einops
+tabulate
+setuptools==80.9.0
+imageio-ffmpeg

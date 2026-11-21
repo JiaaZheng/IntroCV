@@ -1,0 +1,91 @@
+{
+  "archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+  "categories": [
+    {
+      "category": "candle",
+      "reference_pool": 836,
+      "calibration": 64,
+      "test_normal": 100,
+      "test_anomaly": 100
+    },
+    {
+      "category": "capsules",
+      "reference_pool": 478,
+      "calibration": 64,
+      "test_normal": 60,
+      "test_anomaly": 100
+    },
+    {
+      "category": "cashew",
+      "reference_pool": 386,
+      "calibration": 64,
+      "test_normal": 50,
+      "test_anomaly": 100
+    },
+    {
+      "category": "chewinggum",
+      "reference_pool": 389,
+      "calibration": 64,
+      "test_normal": 50,
+      "test_anomaly": 100
+    },
+    {
+      "category": "fryum",
+      "reference_pool": 386,
+      "calibration": 64,
+      "test_normal": 50,
+      "test_anomaly": 100
+    },
+    {
+      "category": "macaroni1",
+      "reference_pool": 836,
+      "calibration": 64,
+      "test_normal": 100,
+      "test_anomaly": 100
+    },
+    {
+      "category": "macaroni2",
+      "reference_pool": 836,
+      "calibration": 64,
+      "test_normal": 100,
+      "test_anomaly": 100
+    },
+    {
+      "category": "pcb1",
+      "reference_pool": 840,
+      "calibration": 64,
+      "test_normal": 100,
+      "test_anomaly": 100
+    },
+    {
+      "category": "pcb2",
+      "reference_pool": 837,
+      "calibration": 64,
+      "test_normal": 100,
+      "test_anomaly": 100
+    },
+    {
+      "category": "pcb3",
+      "reference_pool": 841,
+      "calibration": 64,
+      "test_normal": 101,
+      "test_anomaly": 100
+    },
+    {
+      "category": "pcb4",
+      "reference_pool": 840,
+      "calibration": 64,
+      "test_normal": 101,
+      "test_anomaly": 100
+    },
+    {
+      "category": "pipe_fryum",
+      "reference_pool": 386,
+      "calibration": 64,
+      "test_normal": 50,
+      "test_anomaly": 100
+    }
+  ],
+  "input_size": 448,
+  "evaluation_size": 256
+}

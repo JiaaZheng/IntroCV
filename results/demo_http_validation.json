@@ -1,0 +1,8 @@
+{
+  "category": "cashew",
+  "score": 0.18919481337070465,
+  "threshold": 0.16067272424697876,
+  "is_anomaly": true,
+  "http_status": 200,
+  "images_validated": true
+}
