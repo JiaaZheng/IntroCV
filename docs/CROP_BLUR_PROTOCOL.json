@@ -1,0 +1,14 @@
+{
+  "study": "Clean vs synthetic defocus on the five-view detector",
+  "categories": ["candle","capsules","macaroni1","macaroni2","cashew","chewinggum","fryum","pipe_fryum","pcb1","pcb2","pcb3","pcb4"],
+  "seed": 0, "shot": 8, "clean_calibration_n_per_category": 64,
+  "primary_population": "All 12 released VisA categories, clean and native blur on the same IDs",
+  "predeclared_subgroup": ["candle","capsules","macaroni1","macaroni2"],
+  "operator": "Once on native uint8 RGB before global resize or cropping: OpenCV GaussianBlur with automatic kernel, sigmaX=1.5*native_width/448, sigmaY=1.5*native_height/448, BORDER_DEFAULT (REFLECT_101). Same resulting frame is input to both detectors. All views resized to 448 with INTER_AREA.",
+  "archive_comparison_operator": "Global-only: resize the clean native RGB to 448 using INTER_AREA, then apply cv2.GaussianBlur with automatic kernel, sigma=1.5 and default border, as in common.read_rgb.",
+  "calibration": "Per category and detector, 62nd of its 64 clean normal calibration scores, strict score > threshold; reused under blur.",
+  "features": "Pinned frozen DINOv2 ViT-S/14 FP32 last block; 8 rotations; whole-frame original PCA mask projected into each crop, max of top-1%-tail scores across five views. Exact FP32 cosine 1-NN, no coreset. Global branch uses 65536 clean vectors. Each of four crop branches searches the expanded clean bank of 327680 vectors.",
+  "endpoints": ["image_auroc","image_ap","fpr","fnr","paired decisions"],
+  "group_summary": "Equal category weights within the seed; paired counts identify changed decisions across the same clean or blurred IDs.",
+  "scope": "Fixed before inspecting new condition outcomes. Image-level exploratory analysis on previously studied VisA; one reference selection. No changes driven by observed outcomes."
+}
