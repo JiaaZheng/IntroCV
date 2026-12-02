@@ -10,13 +10,13 @@
 \author{Jia Zheng\\\strut\and Hanting Wang\\\strut}
 \begin{document}\maketitle\raggedbottom
 \begin{abstract}
-A defect can occupy only a few patches when an entire product image is resized for inspection. We study whether closer views help a frozen DINOv2 detector, using eight normal references per product category and 64 additional normal images for threshold calibration. Across all twelve VisA categories, adding four overlapping query crops while keeping the original reference bank lowers image AUROC from 92.72\% to 86.94\%. Including matching normal crop views in the bank raises AUROC to 93.99\% and pixel average precision from 42.80\% to 45.05\%. At the calibrated operating point, the mean miss rate falls from 30.14\% to 25.31\%. The gain varies by product. The four multiple-instance categories retain a 41.00\% mean miss rate, motivating separate tests of local scoring and selective review. Code and results are available at \url{https://github.com/JiaaZheng/IntroCV}.
+A defect can occupy only a few patches when an entire product image is resized for inspection. We study whether closer views help a frozen DINOv2 detector, using eight normal references per product category and 64 additional normal images for threshold calibration. Across all twelve VisA categories, adding four overlapping query crops while keeping the original reference bank lowers image AUROC from 92.72\% to 86.94\%. Including matching normal crop views in the bank raises AUROC to 93.99\% and pixel average precision from 42.80\% to 45.05\%. At the calibrated operating point, the mean miss rate falls from 30.14\% to 25.31\%. The four multiple-instance categories retain a 41.00\% mean miss rate. In a paired test at one synthetic blur severity, the global detector overtakes the five-view model in image AUROC. Code and results are available at \url{https://github.com/JiaaZheng/IntroCV}.
 \end{abstract}
 
 \section{Introduction}
 A line inspector has two decisions to make about a new product image. Is there enough evidence to reject the item? If so, where should a reviewer look? Normal examples are comparatively easy to collect, whereas rare manufacturing defects may be absent from training. Patch retrieval addresses both questions by measuring how far an observed patch lies from its closest normal example. Its spatial resolution, however, depends on how much of the product fits in one patch.
 
-We investigate a simple change to this detector. Four overlapping crops give each local detail more patches, but also change the apparent scale of normal surfaces and edges. We compare three modifications of a whole-image baseline: adding query crops, expanding the normal bank, and combining both changes. We follow the same test images across configurations to identify defects that are recovered and others that become harder to detect. Finally, we examine whether localized evidence or a review band around the decision threshold can reduce automatic misses.
+We investigate a simple change to this detector. Four overlapping crops give each local detail more patches, but also change the apparent scale of normal surfaces and edges. We compare three modifications of a whole-image baseline: adding query crops, expanding the normal bank, and combining both changes. We follow the same test images across configurations to identify defects that are recovered and others that become harder to detect. We also test how blur affects both detectors and whether local scoring or selective review can reduce automatic misses.
 
 \section{Related Work}
 VisA~\cite{visa} and MVTec AD~\cite{mvtec} pair normal training imagery with pixel-annotated test defects. PaDiM~\cite{padim} models local distributions, whereas PatchCore~\cite{patchcore} stores representative normal features. Our detector follows AnomalyDINO~\cite{anomalydino}, which searches frozen DINOv2~\cite{dinov2} descriptors after reference rotation and foreground masking. We test how the spatial views in that memory affect retrieval.
@@ -157,7 +157,26 @@ Calibration images & FPR & FNR \\\midrule
 
 Drawing smaller calibration subsets changes FPR and FNR at fixed image AUROC (Table~\ref{tab:calbudget}). We used 200 nested draws per budget within the same 64 normal images. At 32 images the corrected quantile selects the maximum; at 64 it selects the 62nd ordered score. The 64-image result has zero variation across draws because every draw uses the entire pool.
 
-Under blur, the largest false-alarm increase occurs in multiple instances: FPR changes from 4.42\% to 12.36\%, while image AUROC changes from 89.78\% to 89.84\%. The synthetic stress test keeps the clean-normal cutoff fixed across all three product groups. The blur result illustrates how a nearly unchanged ranking can conceal a sizeable increase in false alarms. These controlled shifts were evaluated on global DINO. Real capture conditions and crop-model robustness under shift remain open.
+Under blur, the largest false-alarm increase occurs in multiple instances: FPR changes from 4.42\% to 12.36\%, while image AUROC changes from 89.78\% to 89.84\%. This historical control applies blur to the resized global image and keeps its clean-normal cutoff fixed.
+
+\subsection{Does the crop advantage survive blur?}
+We reran both detectors on the same 2,162 test images using reference selection zero. A Gaussian applied once before cropping has standard deviations $1.5W/448$ and $1.5H/448$ for native image width $W$ and height $H$. At encoder resolution this gives approximately 1.5 pixels of blur in the whole image and 2.5 in each crop. We first kept the clean thresholds fixed, then recalibrated each detector on blurred copies of its 64 separate normals per category. Both evaluations use identical blurred test scores.
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\centering\small\setlength{\tabcolsep}{4pt}
+\captionof{table}{Image-level performance at one blur severity. Test and calibration columns give the image condition. Percentages weight the twelve categories equally.}\label{tab:nativeblur}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}\toprule
+Detector & Test & Calibration & AUROC & FPR & FNR \\\midrule
+Global & Clean & Clean & 92.54 & 4.13 & 31.67 \\
+Global & Blur & Clean & 91.96 & 9.27 & 25.58 \\
+Global & Blur & Blur & 91.96 & 4.44 & 31.42 \\
+Five views & Clean & Clean & 94.10 & 4.02 & 26.08 \\
+Five views & Blur & Clean & 89.36 & 26.65 & 16.50 \\
+Five views & Blur & Blur & 89.36 & 3.47 & 37.67 \\
+\bottomrule\end{tabular}}
+\end{minipage}\par\medskip
+
+Blur reverses the five-view AUROC advantage (Table~\ref{tab:nativeblur}). Crops lead by 1.55 percentage points on clean images and trail by 2.60 under blur. With the clean cutoff, five-view recall rises from 53.23\% to 74.46\% on the 372 smallest defects ($\leq$0.1\% area), while FPR rises from 4.02\% to 26.65\%. Recalibrating on blurred normals changes false alarms from 256 to 34 among 962 normals and missed defects from 198 to 452 among 1,200 defects. This trade-off assumes the new imaging condition is known well enough to supply representative calibration images. The clean rerun reproduces 4,322 of 4,324 archived image decisions across both detectors.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.88\textwidth]{figures/report_success_failure.png}
@@ -186,17 +205,17 @@ On the published clean scores from reference selection zero, we allow three outc
 
 At the prespecified factor $f=1.20$, the five-view detector routes 577 images to review (26.56\% category-macro). Automatically accepted defects fall from 312 to 156 of 1,200. The remaining automatic miss rate is 13.00\% (95\% stratified image-bootstrap interval 11.50--14.58\%). Uniform random deferral at the same within-category workload gives an expected 19.68\% automatic miss rate. Figure~\ref{fig:review} gives all five operating points for both detectors. Review outcomes and production prevalence were unobserved.
 
-\par\medskip\noindent\begin{minipage}{\columnwidth}
+\begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{figures/selective_review.pdf}
-\captionof{figure}{Review workload and remaining automatically accepted defects, clean VisA, reference selection zero. Each point uses a fixed band factor. The dashed comparison defers the same number of items uniformly at random within each category. The miss-rate denominator includes all defects, including those sent for review.}\label{fig:review}
-\end{minipage}\par\medskip
+\caption{Review workload and remaining automatically accepted defects, clean VisA, reference selection zero. Each point uses a fixed band factor. The dashed comparison defers the same number of items uniformly at random within each category. The miss-rate denominator includes all defects, including those sent for review.}\label{fig:review}
+\end{figure}
 
 \section{Failure Analysis and Limitations}
 
 
 Figure~\ref{fig:cases} separates image decisions from localization. On candle/033 the image score (0.1305) falls below its cutoff (0.1882) and no annotated pixel crosses the pixel cutoff. On pipe\_fryum/050 and cashew/063 the annotated spots trigger local alarms even as the image passes inspection. Normal pcb1/0920 and pcb2/0024 show responses on background marks near the board. A missed pcb4 defect occupies 3.159\% of the image, so size alone cannot explain every miss.
 
-The repository includes a 48-case gallery (24 successes and 24 errors across twelve categories) and a 12-case printable selection. Successes use the median absolute decision margin within each category and outcome. Errors follow a category-balanced catalog. These examples explain individual decisions; the rates in the tables use the complete test split.
+The repository includes a 48-case gallery (24 successes and 24 errors across twelve categories) and a 12-case printable selection. Successes use the median absolute decision margin within each category and outcome. Errors follow a category-balanced catalog. The tables report rates on the full test split.
 
 The crop design and follow-ups were explored on the same benchmark. The reference SDs, calibration draws and within-test bootstrap intervals describe different sources of variation and none samples a new factory. Headline pixel metrics use FP32 before archival; the crop system reuses archived FP16 global test maps and recomputes calibration maps. Independent production batches, measured reviewer accuracy and end-to-end latency would be needed to set a deployment policy.
 

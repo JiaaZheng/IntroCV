@@ -1,0 +1,5 @@
+group,condition,categories,repaired_fp,new_fp,repaired_fn,new_fn
+All 12,clean,12,21,21,133,66
+All 12,native_blur,12,29,203,152,43
+Multiple instances,clean,4,6,6,32,32
+Multiple instances,native_blur,4,13,121,48,27

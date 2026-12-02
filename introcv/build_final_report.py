@@ -138,6 +138,57 @@ def calibration_table(draws):
     )
 
 
+def five_view_blur_study(root):
+    source = root / "results/crop_blur"
+    primary = unique_index(pd.read_csv(source / "summary.csv"), ["group", "method", "condition"])
+    control = unique_index(pd.read_csv(source / "matched_calibration_summary.csv"),
+                           ["scope", "model", "threshold_source"])
+    rows = []
+    for label, method, model in [("Global", "global_score", "global"),
+                                 ("Five views", "five_view_score", "five_view")]:
+        clean = primary.loc[("All 12", method, "clean")]
+        blur = primary.loc[("All 12", method, "native_blur")]
+        matched = control.loc[("all12", model, "native_blur")]
+        if clean.categories != 12 or blur.categories != 12 or clean.n_test != 2162 or blur.n_test != 2162:
+            raise ValueError("Blur comparison requires all 2,162 test images in all twelve categories")
+        for input_name, calibration, rank, error in [
+            ("Clean", "Clean", clean, clean), ("Blur", "Clean", blur, blur),
+            ("Blur", "Blur", blur, matched),
+        ]:
+            rows.append([label, input_name, calibration, pct(rank.image_auroc), pct(error.fpr), pct(error.fnr)])
+    grid = table(
+        "Image-level performance at one blur severity. Test and calibration columns give the "
+        "image condition. Percentages weight the twelve categories equally.",
+        "tab:nativeblur", ["Detector", "Test", "Calibration", "AUROC", "FPR", "FNR"], rows,
+    )
+    global_blur = primary.loc[("All 12", "global_score", "native_blur")]
+    crop_blur = primary.loc[("All 12", "five_view_score", "native_blur")]
+    global_clean = primary.loc[("All 12", "global_score", "clean")]
+    crop_clean = primary.loc[("All 12", "five_view_score", "clean")]
+    matched = control.loc[("all12", "five_view", "native_blur")]
+    sizes = unique_index(pd.read_csv(source / "size_recall.csv"), ["scope", "model", "size_bin"])
+    tiny = sizes.loc[("all12", "five_view", "Tiny <=0.1%")]
+    parity = pd.read_csv(source / "parity.csv")
+    clean_replay = parity.loc[parity.condition.eq("clean")]
+    decisions = int(clean_replay.n.sum())
+    mismatches = int(clean_replay.different_decisions.sum())
+    finding = (
+        r"Blur reverses the five-view AUROC advantage (Table~\ref{tab:nativeblur}). Crops lead by "
+        f"{pct(crop_clean.image_auroc - global_clean.image_auroc)} percentage points on clean images "
+        f"and trail by {pct(global_blur.image_auroc - crop_blur.image_auroc)} under blur. "
+        f"With the clean cutoff, five-view recall rises from {pct(tiny.clean_recall)}\\% "
+        f"to {pct(tiny.blur_recall)}\\% on the {int(tiny.n_defects)} smallest defects "
+        f"($\\leq$0.1\\% area), while FPR rises from {pct(crop_clean.fpr)}\\% to {pct(crop_blur.fpr)}\\%. "
+        "Recalibrating on blurred normals changes "
+        f"false alarms from {int(crop_blur.fp)} to {int(matched.fp)} among 962 normals and "
+        f"missed defects from {int(crop_blur.fn)} to {int(matched.fn)} among 1,200 defects. "
+        "This trade-off assumes the new imaging condition is known well enough to supply "
+        "representative calibration images. The clean rerun reproduces "
+        f"{decisions - mismatches:,} of {decisions:,} archived image decisions across both detectors."
+    )
+    return grid + "\n\n" + finding
+
+
 def domain_results(stress):
     if len(stress) != 9 or not stress.seeds.eq(3).all():
         raise ValueError("The domain study requires three conditions and three selections in every domain")
@@ -234,7 +285,7 @@ def plot_selective_review(review, destination):
                     lw=1.6, ms=3.4, label=label + ", band")
             ax.plot(x, 100 * data.random_review_expected_miss_rate, "--", color=color,
                     lw=1.1, label=label + ", random")
-        ax.set(xlabel="Test items sent to review (%)", ylabel="Automatically accepted defects (%)",
+        ax.set(xlabel="Test items sent to review (%)", ylabel="Automatic miss rate (%)",
                xlim=(-1.5, 75), ylim=(-1.5, 36), xticks=[0, 20, 40, 60])
         ax.grid(axis="y", alpha=.20)
         ax.legend(frameon=False, fontsize=6.4, handlelength=1.8, loc="upper right")
@@ -275,6 +326,7 @@ def render_manuscript(root, original):
         "CROP_ABLATION_TABLE": bank_control_table(all12),
         "CALIBRATION_TABLE": calibration_table(pd.read_csv(source / "calibration_draws.csv")),
         "DOMAIN_FINDING": domain_finding,
+        "FIVE_VIEW_BLUR_STUDY": five_view_blur_study(root),
         "REVIEW_STUDY": review_finding(pd.read_csv(root / "results/selective_inspection/summary.csv")),
         "POOLING_STUDY": pooling_finding(root),
         "CROP_AUROC": pct(crop.image_auroc_mean), "CROP_PIXEL_AP": pct(crop.pixel_ap_mean),

@@ -23,6 +23,8 @@ We also tested the global baseline on single objects, multiple-instance products
 
 ## Follow-up experiments
 
+On 2,162 paired test images from reference selection 0, five views lead on clean-input AUROC (94.10% vs. 92.54% for the whole image). After blurring the photograph before extracting any views, the whole image leads (91.96% vs. 89.36%). Recalibrating the five-view detector on blurred normals reduced false alarms from 256 to 34 of 962 normal images, while missed defects rose from 198 to 452 of 1,200. [Paired blur experiment and category-level results](results/crop_blur/README.md)
+
 The [spatial pooling study](docs/INSTANCE_POOLING.md) reruns the global detector on four multiple-instance categories and all three reference selections. The local 2 × 2 rule lowers the macro false-alarm rate from 4.50% to 2.86%, while the miss rate rises from 41.00% to 44.25%. [Scores and paired outcomes](results/instance_pooling/) are included.
 
 The [selective-inspection study](results/selective_inspection/README.md) compares the whole-image and five-view detectors on the same 2,162 clean test images from reference selection 0. With a fixed 1.20× review band, the five-view detector deferred 577 images. Automatically accepted defects fell from 312 to 156 of 1,200. The study reports the trade-off at all five band widths and compares each with random review at equal workload. Reviewer outcomes were unobserved.

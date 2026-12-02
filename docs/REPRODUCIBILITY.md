@@ -25,7 +25,7 @@ The bootstrap script checks out the pinned upstream implementations, downloads V
 ## Execution order
 
 1. Run `bash scripts/run_all.sh` to prepare the original 456 configurations. The scheduler assigns classes to four GPUs. A single-category DINO example is in the [project README](../README.md). The compact autoencoder is trained only on normal reference images.
-2. Run `bash scripts/run_final_study.sh` to evaluate the crop extension, its controls and the all-category domain tests. The full suite contains 624 distinct configurations. The 72 shifted configurations include 12 repeated evaluations from the original suite.
+2. Run `bash scripts/run_final_study.sh` to evaluate the crop extension, its controls and the all-category domain tests. The original suite contains 624 distinct configurations before the follow-up studies below. The 72 shifted configurations include 12 repeated evaluations from the original suite.
 3. To reuse completed inference, run `bash scripts/run_final_study.sh --reuse-runs`. This requires the original image data, per-image predictions and feature caches. It regenerates analyses and both method diagrams. The architecture diagram recomputes the selected example's nearest-neighbor distances from cached features on CPU.
 
 Individual verification commands in the configured environment:
@@ -42,6 +42,24 @@ Image and pixel metrics use FP32 predictions. Saved display maps use FP16. Each 
 After the original setup, run `python -m introcv.study_instance_pooling` to regenerate the spatial-pooling scores on one CUDA GPU. See the [protocol, baseline audit and result definitions](INSTANCE_POOLING.md). The [small published tables](../results/instance_pooling/) suffice to rebuild the report.
 
 Run `python -m introcv.selective_inspection` to reproduce both detectors’ selective-review tables from the released image-level scores. The [protocol](SELECTIVE_INSPECTION_PROTOCOL.md) defines the frozen band factors, matched-workload control and paired image bootstrap. This analysis requires NumPy and pandas; it does not perform model inference.
+
+The [paired blur study](FIVE_VIEW_BLUR.md) scores each test photograph with the global and five-view detectors. To repeat inference on one CUDA GPU, use a fresh output directory. An interrupted run can resume from completed categories in that directory. The second command scores the same held-out normal calibration images under blur. Both commands use the pinned weights and manifest splits from setup.
+
+```bash
+out="${CV_STORAGE:-artifacts}/crop_blur"
+python -m introcv.study_crop_blur --output "$out"
+python -m introcv.study_crop_blur --matched-calibration --output "$out"
+python -m introcv.analyze_crop_blur_sizes --scores-dir "$out"
+python -m introcv.plot_crop_blur --results "$out"
+```
+
+To check the [released scores and tables](../results/crop_blur/README.md) without GPU inference, run the following from the repository root in the configured environment. The first command checks the primary score files against their recorded checksums and reproduces the ranking, error-rate and archive-comparison tables. The second pairs each test ID to its size annotation and evaluates the two calibrations on identical blurred test scores.
+
+```bash
+python -m introcv.study_crop_blur --summarize-only --output results/crop_blur
+python -m introcv.analyze_crop_blur_sizes
+python -m introcv.plot_crop_blur
+```
 
 ## Report-only checkout
 
