@@ -1,0 +1,27 @@
+{
+  "category": "macaroni1",
+  "manifest_sha256": "39a244fe2b07c6d24809f23675396def14e84a409569bc6c0504ed5a9cc48b1f",
+  "reference_ids": [
+    "macaroni1/Data/Images/Normal/0604.JPG",
+    "macaroni1/Data/Images/Normal/0864.JPG",
+    "macaroni1/Data/Images/Normal/0014.JPG",
+    "macaroni1/Data/Images/Normal/0466.JPG",
+    "macaroni1/Data/Images/Normal/0339.JPG",
+    "macaroni1/Data/Images/Normal/0681.JPG",
+    "macaroni1/Data/Images/Normal/0638.JPG",
+    "macaroni1/Data/Images/Normal/0623.JPG"
+  ],
+  "protocol_sha256": "84aeadf1b4bee4e26ac1bf84c50133f9df309461a14360fd23e48bf25e91e973",
+  "scores_sha256": "cab91561853afc530f342dd406703aeeed484504f882e6b6308f6bd395a423c1",
+  "elapsed_s": 18.702085000000125,
+  "repo_commit": "f8e6a06c6a6cb587966e3611cce20590f3bdb8cb",
+  "dino_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "upstream_commit": "dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "torch": "2.6.0+cu124",
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "system": "Windows"
+}

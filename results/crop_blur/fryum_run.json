@@ -1,0 +1,27 @@
+{
+  "category": "fryum",
+  "manifest_sha256": "3fb5fbab91727ddfd82c3b541056c5d7c6eef6fc872fb46d52bbd3e2f713a871",
+  "reference_ids": [
+    "fryum/Data/Images/Normal/403.JPG",
+    "fryum/Data/Images/Normal/464.JPG",
+    "fryum/Data/Images/Normal/424.JPG",
+    "fryum/Data/Images/Normal/456.JPG",
+    "fryum/Data/Images/Normal/064.JPG",
+    "fryum/Data/Images/Normal/243.JPG",
+    "fryum/Data/Images/Normal/438.JPG",
+    "fryum/Data/Images/Normal/038.JPG"
+  ],
+  "protocol_sha256": "84aeadf1b4bee4e26ac1bf84c50133f9df309461a14360fd23e48bf25e91e973",
+  "scores_sha256": "4d92e0592e85ad10c79be009f63b3a8838f3bf4db06a4fd4391082f61d122ff6",
+  "elapsed_s": 79.2837485,
+  "repo_commit": "f8e6a06c6a6cb587966e3611cce20590f3bdb8cb",
+  "dino_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "upstream_commit": "dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "torch": "2.6.0+cu124",
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "system": "Windows"
+}

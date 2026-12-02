@@ -1,0 +1,27 @@
+{
+  "category": "pcb4",
+  "manifest_sha256": "e5e2cb1abc35f517e93840bdacdb89e020baf4796de21e83bad5318459aed178",
+  "reference_ids": [
+    "pcb4/Data/Images/Normal/0666.JPG",
+    "pcb4/Data/Images/Normal/0614.JPG",
+    "pcb4/Data/Images/Normal/0472.JPG",
+    "pcb4/Data/Images/Normal/0633.JPG",
+    "pcb4/Data/Images/Normal/0595.JPG",
+    "pcb4/Data/Images/Normal/0042.JPG",
+    "pcb4/Data/Images/Normal/0701.JPG",
+    "pcb4/Data/Images/Normal/0692.JPG"
+  ],
+  "protocol_sha256": "84aeadf1b4bee4e26ac1bf84c50133f9df309461a14360fd23e48bf25e91e973",
+  "scores_sha256": "2af417a304f521e6bf9971bc94cad6274469fe06b2f3ad129de5beb2274d6891",
+  "elapsed_s": 105.25595870000006,
+  "repo_commit": "f8e6a06c6a6cb587966e3611cce20590f3bdb8cb",
+  "dino_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "upstream_commit": "dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "torch": "2.6.0+cu124",
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "system": "Windows"
+}

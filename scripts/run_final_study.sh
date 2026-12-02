@@ -22,6 +22,13 @@ else
 fi
 .venv/bin/python -m introcv.final_analysis --repeats 200
 .venv/bin/python -m introcv.final_visuals
+if [[ "${1:-}" != "--reuse-runs" ]]; then
+  .venv/bin/python -m introcv.study_crop_blur --output results/crop_blur
+  .venv/bin/python -m introcv.study_crop_blur --matched-calibration --output results/crop_blur
+fi
+.venv/bin/python -m introcv.study_crop_blur --summarize-only --output results/crop_blur
+.venv/bin/python -m introcv.analyze_crop_blur_sizes
+.venv/bin/python -m introcv.plot_crop_blur
 .venv/bin/python -m introcv.audit_final_study
 .venv/bin/python -m introcv.plot_inspection_pipeline --from-cache
 .venv/bin/python -m introcv.plot_model_architecture

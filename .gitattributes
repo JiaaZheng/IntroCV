@@ -1,2 +1,5 @@
 # This frozen protocol is identified by its original byte-level SHA-256 in each run.
 docs/CROP_BLUR_PROTOCOL.json -text whitespace=cr-at-eol
+# Keep the recorded per-image score checksums verifiable on every platform.
+results/crop_blur/*_scores.csv -text whitespace=cr-at-eol
+results/crop_blur/*_blur_calibration.csv -text whitespace=cr-at-eol
