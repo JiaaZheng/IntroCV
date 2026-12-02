@@ -1,0 +1,157 @@
+{
+  "repo_commit_at_execution": "f8e6a06c6a6cb587966e3611cce20590f3bdb8cb",
+  "dino_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "anomalydino_commit": "dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "categories": [
+    "candle",
+    "capsules",
+    "macaroni1",
+    "macaroni2"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "references": {
+    "candle": {
+      "0": [
+        "candle/Data/Images/Normal/0604.JPG",
+        "candle/Data/Images/Normal/0864.JPG",
+        "candle/Data/Images/Normal/0014.JPG",
+        "candle/Data/Images/Normal/0466.JPG",
+        "candle/Data/Images/Normal/0339.JPG",
+        "candle/Data/Images/Normal/0681.JPG",
+        "candle/Data/Images/Normal/0638.JPG",
+        "candle/Data/Images/Normal/0623.JPG"
+      ],
+      "1": [
+        "candle/Data/Images/Normal/0991.JPG",
+        "candle/Data/Images/Normal/0128.JPG",
+        "candle/Data/Images/Normal/0568.JPG",
+        "candle/Data/Images/Normal/0038.JPG",
+        "candle/Data/Images/Normal/0885.JPG",
+        "candle/Data/Images/Normal/0441.JPG",
+        "candle/Data/Images/Normal/0113.JPG",
+        "candle/Data/Images/Normal/0679.JPG"
+      ],
+      "2": [
+        "candle/Data/Images/Normal/0242.JPG",
+        "candle/Data/Images/Normal/0440.JPG",
+        "candle/Data/Images/Normal/0799.JPG",
+        "candle/Data/Images/Normal/0519.JPG",
+        "candle/Data/Images/Normal/0823.JPG",
+        "candle/Data/Images/Normal/0467.JPG",
+        "candle/Data/Images/Normal/0383.JPG",
+        "candle/Data/Images/Normal/0090.JPG"
+      ]
+    },
+    "capsules": {
+      "0": [
+        "capsules/Data/Images/Normal/000.JPG",
+        "capsules/Data/Images/Normal/260.JPG",
+        "capsules/Data/Images/Normal/573.JPG",
+        "capsules/Data/Images/Normal/097.JPG",
+        "capsules/Data/Images/Normal/198.JPG",
+        "capsules/Data/Images/Normal/265.JPG",
+        "capsules/Data/Images/Normal/082.JPG",
+        "capsules/Data/Images/Normal/180.JPG"
+      ],
+      "1": [
+        "capsules/Data/Images/Normal/322.JPG",
+        "capsules/Data/Images/Normal/056.JPG",
+        "capsules/Data/Images/Normal/346.JPG",
+        "capsules/Data/Images/Normal/547.JPG",
+        "capsules/Data/Images/Normal/481.JPG",
+        "capsules/Data/Images/Normal/550.JPG",
+        "capsules/Data/Images/Normal/284.JPG",
+        "capsules/Data/Images/Normal/338.JPG"
+      ],
+      "2": [
+        "capsules/Data/Images/Normal/516.JPG",
+        "capsules/Data/Images/Normal/121.JPG",
+        "capsules/Data/Images/Normal/285.JPG",
+        "capsules/Data/Images/Normal/094.JPG",
+        "capsules/Data/Images/Normal/216.JPG",
+        "capsules/Data/Images/Normal/167.JPG",
+        "capsules/Data/Images/Normal/015.JPG",
+        "capsules/Data/Images/Normal/352.JPG"
+      ]
+    },
+    "macaroni1": {
+      "0": [
+        "macaroni1/Data/Images/Normal/0604.JPG",
+        "macaroni1/Data/Images/Normal/0864.JPG",
+        "macaroni1/Data/Images/Normal/0014.JPG",
+        "macaroni1/Data/Images/Normal/0466.JPG",
+        "macaroni1/Data/Images/Normal/0339.JPG",
+        "macaroni1/Data/Images/Normal/0681.JPG",
+        "macaroni1/Data/Images/Normal/0638.JPG",
+        "macaroni1/Data/Images/Normal/0623.JPG"
+      ],
+      "1": [
+        "macaroni1/Data/Images/Normal/0991.JPG",
+        "macaroni1/Data/Images/Normal/0128.JPG",
+        "macaroni1/Data/Images/Normal/0568.JPG",
+        "macaroni1/Data/Images/Normal/0038.JPG",
+        "macaroni1/Data/Images/Normal/0885.JPG",
+        "macaroni1/Data/Images/Normal/0441.JPG",
+        "macaroni1/Data/Images/Normal/0113.JPG",
+        "macaroni1/Data/Images/Normal/0679.JPG"
+      ],
+      "2": [
+        "macaroni1/Data/Images/Normal/0242.JPG",
+        "macaroni1/Data/Images/Normal/0440.JPG",
+        "macaroni1/Data/Images/Normal/0799.JPG",
+        "macaroni1/Data/Images/Normal/0519.JPG",
+        "macaroni1/Data/Images/Normal/0823.JPG",
+        "macaroni1/Data/Images/Normal/0467.JPG",
+        "macaroni1/Data/Images/Normal/0383.JPG",
+        "macaroni1/Data/Images/Normal/0090.JPG"
+      ]
+    },
+    "macaroni2": {
+      "0": [
+        "macaroni2/Data/Images/Normal/0604.JPG",
+        "macaroni2/Data/Images/Normal/0864.JPG",
+        "macaroni2/Data/Images/Normal/0014.JPG",
+        "macaroni2/Data/Images/Normal/0466.JPG",
+        "macaroni2/Data/Images/Normal/0339.JPG",
+        "macaroni2/Data/Images/Normal/0681.JPG",
+        "macaroni2/Data/Images/Normal/0638.JPG",
+        "macaroni2/Data/Images/Normal/0623.JPG"
+      ],
+      "1": [
+        "macaroni2/Data/Images/Normal/0991.JPG",
+        "macaroni2/Data/Images/Normal/0128.JPG",
+        "macaroni2/Data/Images/Normal/0568.JPG",
+        "macaroni2/Data/Images/Normal/0038.JPG",
+        "macaroni2/Data/Images/Normal/0885.JPG",
+        "macaroni2/Data/Images/Normal/0441.JPG",
+        "macaroni2/Data/Images/Normal/0113.JPG",
+        "macaroni2/Data/Images/Normal/0679.JPG"
+      ],
+      "2": [
+        "macaroni2/Data/Images/Normal/0242.JPG",
+        "macaroni2/Data/Images/Normal/0440.JPG",
+        "macaroni2/Data/Images/Normal/0799.JPG",
+        "macaroni2/Data/Images/Normal/0519.JPG",
+        "macaroni2/Data/Images/Normal/0823.JPG",
+        "macaroni2/Data/Images/Normal/0467.JPG",
+        "macaroni2/Data/Images/Normal/0383.JPG",
+        "macaroni2/Data/Images/Normal/0090.JPG"
+      ]
+    }
+  },
+  "elapsed_seconds_after_imports": 162.01264809999998,
+  "torch": "2.6.0+cu124",
+  "torchvision": "0.21.0+cu124",
+  "numpy": "1.26.4",
+  "opencv": "4.11.0",
+  "scikit_learn": "1.6.1",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda": "12.4",
+  "system": "Windows",
+  "python": "3.12.0"
+}
