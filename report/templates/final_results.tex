@@ -31,7 +31,12 @@ The global and expanded banks contain 96 and 480 MiB of descriptors, respectivel
 
 Drawing smaller calibration subsets changes FPR and FNR at fixed image AUROC (Table~\ref{tab:calbudget}). We used 200 nested draws per budget within the same 64 normal images. At 32 images the corrected quantile selects the maximum; at 64 it selects the 62nd ordered score. The 64-image result has zero variation across draws because every draw uses the entire pool.
 
-@@DOMAIN_FINDING@@ The synthetic stress test keeps the clean-normal cutoff fixed across all three product groups. The blur result illustrates how a nearly unchanged ranking can conceal a sizeable increase in false alarms. These controlled shifts were evaluated on global DINO. Real capture conditions and crop-model robustness under shift remain open.
+@@DOMAIN_FINDING@@ This historical control applies blur to the resized global image and keeps its clean-normal cutoff fixed.
+
+\subsection{Does the crop advantage survive blur?}
+We reran both detectors on the same 2,162 test images using reference selection zero. A Gaussian applied once before cropping has standard deviations $1.5W/448$ and $1.5H/448$ for native image width $W$ and height $H$. At encoder resolution this gives approximately 1.5 pixels of blur in the whole image and 2.5 in each crop. We first kept the clean thresholds fixed, then recalibrated each detector on blurred copies of its 64 separate normals per category. Both evaluations use identical blurred test scores.
+
+@@FIVE_VIEW_BLUR_STUDY@@
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.88\textwidth]{figures/report_success_failure.png}
@@ -47,17 +52,17 @@ On the published clean scores from reference selection zero, we allow three outc
 
 @@REVIEW_STUDY@@
 
-\par\medskip\noindent\begin{minipage}{\columnwidth}
+\begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{figures/selective_review.pdf}
-\captionof{figure}{Review workload and remaining automatically accepted defects, clean VisA, reference selection zero. Each point uses a fixed band factor. The dashed comparison defers the same number of items uniformly at random within each category. The miss-rate denominator includes all defects, including those sent for review.}\label{fig:review}
-\end{minipage}\par\medskip
+\caption{Review workload and remaining automatically accepted defects, clean VisA, reference selection zero. Each point uses a fixed band factor. The dashed comparison defers the same number of items uniformly at random within each category. The miss-rate denominator includes all defects, including those sent for review.}\label{fig:review}
+\end{figure}
 
 \section{Failure Analysis and Limitations}
 
 
 Figure~\ref{fig:cases} separates image decisions from localization. On candle/033 the image score (0.1305) falls below its cutoff (0.1882) and no annotated pixel crosses the pixel cutoff. On pipe\_fryum/050 and cashew/063 the annotated spots trigger local alarms even as the image passes inspection. Normal pcb1/0920 and pcb2/0024 show responses on background marks near the board. A missed pcb4 defect occupies 3.159\% of the image, so size alone cannot explain every miss.
 
-The repository includes a 48-case gallery (24 successes and 24 errors across twelve categories) and a 12-case printable selection. Successes use the median absolute decision margin within each category and outcome. Errors follow a category-balanced catalog. These examples explain individual decisions; the rates in the tables use the complete test split.
+The repository includes a 48-case gallery (24 successes and 24 errors across twelve categories) and a 12-case printable selection. Successes use the median absolute decision margin within each category and outcome. Errors follow a category-balanced catalog. The tables report rates on the full test split.
 
 The crop design and follow-ups were explored on the same benchmark. The reference SDs, calibration draws and within-test bootstrap intervals describe different sources of variation and none samples a new factory. Headline pixel metrics use FP32 before archival; the crop system reuses archived FP16 global test maps and recomputes calibration maps. Independent production batches, measured reviewer accuracy and end-to-end latency would be needed to set a deployment policy.
 
