@@ -37,6 +37,12 @@ Individual verification commands in the configured environment:
 
 Image and pixel metrics use FP32 predictions. Saved display maps use FP16. Each category has a separate set of 64 normal calibration images. The three reference selections quantify variation across the chosen reference sets. Full definitions are in the [protocol](PROTOCOL.md).
 
+## Follow-up studies
+
+After the original setup, run `python -m introcv.study_instance_pooling` to regenerate the spatial-pooling scores on one CUDA GPU. See the [protocol, baseline audit and result definitions](INSTANCE_POOLING.md). The [small published tables](../results/instance_pooling/) suffice to rebuild the report.
+
+Run `python -m introcv.selective_inspection` to reproduce both detectors’ selective-review tables from the released image-level scores. The [protocol](SELECTIVE_INSPECTION_PROTOCOL.md) defines the frozen band factors, matched-workload control and paired image bootstrap. This analysis requires NumPy and pandas; it does not perform model inference.
+
 ## Report-only checkout
 
 Open the [report](../report/main.pdf), [casebook](../results/final_visuals/Final_Visual_Casebook.pdf), and published tables directly. With pandas and matplotlib installed, the following commands rebuild the source from those tables and compile the PDF. Model weights, original VisA images, and the GPU runtime are unnecessary for this step.
@@ -47,3 +53,5 @@ SOURCE_DATE_EPOCH=0 tectonic report/main.tex
 ```
 
 For typesetting alone, the second command uses the committed LaTeX source and figures. The [demo instructions](../assets/demo/README.md) describe live inspection and reproducing the demonstration package.
+
+Rebuild the English pipeline PDF and PNG with `python -m introcv.plot_inspection_pipeline`. The default uses the four published panels from VisA cashew 084 and normal reference 403. Pass `--from-cache` to re-read the original images and archived crop prediction, or `--output inspection.svg` to export editable SVG text.
