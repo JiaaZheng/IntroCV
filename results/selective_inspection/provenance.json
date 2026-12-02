@@ -1,0 +1,23 @@
+{
+  "source_file": "image_diagnostics.csv",
+  "sha256_lf_normalized": "b02b26eff2fad874b9664486db8a7f9805615b639842032365964d3af99fcf0a",
+  "methods": {
+    "baseline": "single-view AnomalyDINO",
+    "crops": "matched five-view AnomalyDINO"
+  },
+  "shots": 8,
+  "reference_seed": 0,
+  "unperturbed_test_only": true,
+  "band_factors": [
+    1.0,
+    1.05,
+    1.1,
+    1.2,
+    1.5
+  ],
+  "prespecified_example_factor": 1.2,
+  "bootstrap_draws": 2000,
+  "bootstrap_rng_seed": 3407,
+  "averaging": "Rates are unweighted means over categories. Counts and shares of each model's original errors deferred pool all images.",
+  "bootstrap": "Resample images within category and label, preserving class counts and image pairing across both models and all factors. Intervals condition on the observed categories, class mix, and reference seed."
+}

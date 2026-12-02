@@ -1,125 +1,181 @@
-"""Draw the paper's pipeline with one archived VisA prediction, using CPU only."""
+"""Render the paper figure and its slide-resolution PNG.
 
+The bundled strip preserves the four rendered panels of the original VisA cashew
+084 figure (f8e6a06, report/figures/inspection_pipeline.pdf, selection 0):
+normal reference 403, test image, merged heatmap and threshold overlay, in order.
+The colors and decisions come from the published prediction. Run with
+--from-cache to reconstruct the same example from original images and score maps.
+"""
+
+import argparse
 from pathlib import Path
 
-import cv2
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Rectangle
 import numpy as np
-
-from .common import ROOT, manifest, normal_threshold, read_rgb
-from .final_analysis import load
+from PIL import Image
 
 
-def draw_pipeline(output):
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = "cashew/Data/Images/Anomaly/084.JPG"
+PANELS = ROOT / "assets/figures/cashew_084_readouts.png"
+INK, MUTED, RULE = "#182E39", "#435B64", "#BBCCCE"
+GLOBAL, CROP, ACCENT = "#265883", "#006A69", "#87391F"
+
+
+def example_from_archive():
+    """Rebuild the reference, test, heatmap and overlay from archived predictions."""
+    import cv2
+    from .common import manifest, normal_threshold, read_rgb
+    from .final_analysis import load
+
     records, data, metrics = load("crops", "cashew", seed=0)
-    sample_id = "cashew/Data/Images/Anomaly/084.JPG"
-    index = next(i for i, record in enumerate(records) if record["id"] == sample_id)
-    sample = records[index]
-    split = manifest("cashew")
-    reference = next(r for r in split["reference_pool"] if r["id"] == metrics["reference_ids"][0])
+    i = next(i for i, r in enumerate(records) if r["id"] == SAMPLE)
+    reference = next(r for r in manifest("cashew")["reference_pool"]
+                     if r["id"] == metrics["reference_ids"][0])
+    assert Path(reference["id"]).stem == "403"
     assert len(metrics["reference_ids"]) == 8 and len(metrics["calibration_ids"]) == 64
-    assert sample_id not in set(metrics["reference_ids"] + metrics["calibration_ids"])
-    image_threshold = normal_threshold(data["calibration_scores"])
-    assert np.isclose(image_threshold, metrics["threshold"])
-    score = float(data["scores"][index])
-    assert score > image_threshold and sample["prediction"] == sample["label"] == 1
-    pixel_threshold = metrics["pixel_threshold"]
-    response = data["maps"][index].astype("float32")
-    test_image = cv2.resize(read_rgb(sample["path"]), response.shape[::-1], interpolation=cv2.INTER_AREA)
-    normal_image = read_rgb(reference["path"])
-    red_overlay = test_image.copy()
-    flagged = response > pixel_threshold
-    red_overlay[flagged] = .32 * test_image[flagged] + .68 * np.array([245, 45, 58])
+    assert SAMPLE not in set(metrics["reference_ids"] + metrics["calibration_ids"])
+    score = float(data["scores"][i])
+    cutoff = normal_threshold(data["calibration_scores"])
+    assert np.isclose(cutoff, metrics["threshold"])
+    assert score > cutoff and records[i]["prediction"] == records[i]["label"] == 1
+    pixel_cutoff = metrics["pixel_threshold"]
+    response = data["maps"][i].astype(np.float32)
+    test = cv2.resize(read_rgb(records[i]["path"]), response.shape[::-1], interpolation=cv2.INTER_AREA)
+    overlay = test.copy()
+    flagged = response > pixel_cutoff
+    overlay[flagged] = .32 * test[flagged] + .68 * np.array([245, 45, 58])
+    heat = plt.get_cmap("inferno")(np.clip(response / (2 * pixel_cutoff), 0, 1))[:, :, :3]
+    return (read_rgb(reference["path"]), test, heat, overlay), (score, cutoff, pixel_cutoff)
 
-    ink, muted, arrow_color = "#192F3D", "#384B59", "#576F7B"
-    blue, teal = "#17587B", "#0A695F"
-    pale_blue, pale_teal, pale_gray = "#E9F3F9", "#E6F4EF", "#F1F4F5"
-    width, height = 504, 278
+
+def published_example():
+    with Image.open(PANELS) as strip:
+        return np.split(np.asarray(strip.convert("RGB")), 4, axis=1), (.2994, .2063, .1216)
+
+
+def draw_pipeline(output, *, from_cache=False):
+    (normal, test, heat, overlay), (score, cutoff, pixel_cutoff) = (
+        example_from_archive() if from_cache else published_example()
+    )
+    width, height = 504, 284
     plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42})
-    fig = plt.figure(figsize=(width / 72, height / 72))
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
-    ax.set_axis_off()
+    fig = plt.figure(figsize=(width / 72, height / 72), facecolor="white")
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0), aspect="auto")
+    ax.axis("off")
 
-    def label(x, y, words, size=8, color=ink, bold=False, align="left"):
-        ax.text(x, y, words, fontsize=size, color=color, va="center", ha=align,
-                fontweight="bold" if bold else "normal")
+    def label(x, y, words, size=8, color=INK, *, bold=False, align="left"):
+        ax.text(x, y, words, color=color, fontsize=size,
+                va="center", ha=align, fontweight="bold" if bold else "normal", zorder=6)
 
-    def section(y, letter, title):
-        ax.add_patch(Rectangle((1, y - 6), 13, 12, facecolor=ink, edgecolor="none"))
-        label(7.5, y, letter, 8.2, "white", True, "center")
-        label(20, y, title, 10.1, bold=True)
+    def box(x, y, w, h, fill, edge="none", lw=.55):
+        ax.add_patch(Rectangle((x, y), w, h, fc=fill, ec=edge, lw=lw, zorder=1))
 
-    def box(x, y, w, h, title, subtitle, fill, accent=ink):
-        ax.add_patch(Rectangle((x, y), w, h, facecolor=fill, edgecolor="none"))
-        label(x + 6, y + h / 2 - 5.1, title, 8.2, accent, True)
-        label(x + 6, y + h / 2 + 5.5, subtitle, 7.65, muted)
+    def line(points, color=RULE, lw=.8):
+        ax.plot(*zip(*points), color=color, linewidth=lw, solid_capstyle="butt", zorder=4)
 
-    def arrow(x1, y1, x2, y2):
-        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
-                     mutation_scale=6.7, linewidth=.85, shrinkA=0, shrinkB=1.2,
-                     color=arrow_color))
+    def arrow(x1, y1, x2, y2, color=MUTED):
+        ax.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle="-|>",
+                     linewidth=.95, mutation_scale=7.1, color=color,
+                     shrinkA=0, shrinkB=0, zorder=4))
 
-    section(7, "A", "Build the normal banks and calibrate thresholds for one category")
-    box(1, 18, 118, 26, "8 normal references", "Shared by both banks", pale_blue, blue)
-    box(132, 18, 153, 26, "Encode normal views", "8 rotations per reference view", pale_blue, blue)
-    box(298, 18, 205, 26, "Store normal patch descriptors", "Global bank (96 MiB)  /  expanded bank (480 MiB)", pale_blue, blue)
-    box(1, 48, 118, 26, "64 held-out normals", "Separate from references", pale_teal, teal)
-    box(132, 48, 153, 26, "Score each calibration image", "Use the five-view scoring path in B", pale_teal, teal)
-    box(298, 48, 205, 26, "Set thresholds after merging views", "Image: 62nd of 64  /  pixel: 99.5th percentile", pale_teal, teal)
-    for y in [31, 61]:
-        arrow(119, y, 132, y)
-        arrow(285, y, 298, y)
+    def picture(x, y, side, pixels):
+        ax.imshow(pixels, extent=(x,x+side,y+side,y), aspect="auto",
+                  interpolation="nearest", zorder=2)
+        ax.add_patch(Rectangle((x,y),side,side,fc="none",ec="#879B9F",lw=.45,zorder=4))
 
-    section(88, "B", "Inspect a test image with the frozen DINOv2 encoder")
-    box(1, 99, 94, 26, "Whole image", "One 448 × 448 view", pale_blue, blue)
-    box(1, 129, 94, 26, "Four fixed crops", "448 × 448 per crop", pale_blue, blue)
-    box(108, 99, 141, 26, "Match global patches", "Cosine 1-NN in the global bank", pale_blue, blue)
-    box(108, 129, 141, 26, "Match crop patches", "1-NN in the global + crop bank", pale_blue, blue)
-    for y in (112, 142):
-        arrow(95, y, 108, y)
-    ax.plot([249, 256, 256, 249], [112, 112, 142, 142], color=arrow_color, lw=.85)
-    arrow(256, 127, 266, 127)
-    box(266, 110, 109, 34, "Merge the five views", "Max score and map", pale_gray)
-    arrow(375, 127, 389, 127)
-    box(389, 110, 114, 34, "Apply thresholds", "OK/NG and pixel mask", pale_teal, teal)
-    label(1, 163, "Each view averages its top 1% of patch distances. Project crop maps back before taking the pixelwise maximum.", 7.8)
+    def section(x, y, letter, title):
+        box(x, y-5.8, 12.2, 11.6, INK)
+        label(x+6.1,y,letter,8,"white",bold=True,align="center")
+        label(x+17,y,title,10.1,bold=True)
 
-    section(180, "C", "One inspection on VisA")
-    label(503, 180, "Cashew   /   test image 084   /   reference selection 0", 8, muted, align="right")
-    size = 56
-    images = [(40, normal_image, "Reference"),
-              (127, test_image, "Test image"),
-              (218, plt.get_cmap("inferno")(np.clip(response / (2 * pixel_threshold), 0, 1)), "Anomaly heatmap"),
-              (309, red_overlay, "Predicted pixels")]
-    for cx, picture, caption in images:
-        left = cx - size / 2
-        ax.imshow(picture, extent=(left, left + size, 247, 191), aspect="auto",
-                  interpolation="nearest", zorder=1)
-        label(cx, 254, caption, 8.0, bold=True, align="center")
-    label(40, 267, f'{Path(reference["id"]).stem} (1 of 8)', 7.5, muted, align="center")
-    label(127, 267, "Full model view", 7.5, muted, align="center")
-    # Render the same inferno scale used for the heatmap, in threshold units.
-    ax.imshow(np.linspace(0, 1, 128)[None, :], extent=(195, 240, 269, 265),
-              aspect="auto", cmap="inferno", interpolation="nearest")
-    label(190, 267, "0", 7.3, muted, align="right")
-    label(243, 267, "2τₚ", 7.3, muted)
-    label(309, 267, "Red = above τₚ", 7.5, muted, align="center")
-    ax.add_patch(Rectangle((361, 191), 142, 82, facecolor=pale_teal, edgecolor="none"))
-    label(370, 205, "NG  /  defect detected", 9.0, teal, True)
-    label(370, 223, f"Image score         {score:.4f}", 8.2)
-    label(370, 238, f"Image threshold   {image_threshold:.4f}", 8.2)
-    label(370, 257, f"Pixel threshold τₚ   {pixel_threshold:.4f}", 7.9, muted)
+    section(1, 8, "A", "Build the banks and calibrate each product category")
+    box(1, 21, 246, 50, "#EEF4F8")
+    box(253, 21, 250, 50, "#F0F5F3")
+    picture(7, 27, 38, normal)
+    label(52, 32, "8 normal references", 9.7, GLOBAL, bold=True)
+    label(52, 46, "Encode each view at eight rotations.", 8)
+    label(52, 59, "Store global and expanded patch banks.", 8)
+    label(261, 32, "64 separate normal images", 9.7, CROP, bold=True)
+    label(261, 46, "Image cutoff: 62nd of 64 merged image scores.", 8)
+    label(261, 59, "Pixel cutoff: 99.5th percentile of merged maps.", 8)
 
+    section(1, 85, "B", "Inspect five views of the same test image")
+    # Fork the actual full image into two query pathways. Thumbnails reproduce
+    # normalized crop windows for illustration; inference crops original pixels.
+    picture(3, 106, 47, test)
+    label(26.5, 164, "Cashew 084", 7.5, bold=True, align="center")
+    h, w = test.shape[:2]
+    line([(50,130),(56,130),(56,111),(63,111)], GLOBAL)
+    arrow(58,111,66,111,GLOBAL)
+    line([(56,130),(56,148),(62,148)], CROP)
+    arrow(58,148,66,148,CROP)
+    picture(69, 99, 24, test)
+    crop_side=10.7
+    for row in range(2):
+        for col in range(2):
+            left, top = round(col*.4*w), round(row*.4*h)
+            tile = test[top:round((row*.4+.6)*h),left:round((col*.4+.6)*w)]
+            picture(69+col*13.1,136+row*13.1,crop_side,tile)
+    label(98,111,"Whole image",7.8,GLOBAL,bold=True)
+    label(98,148,"Four crops",7.8,CROP,bold=True)
+    for y, color in ((111, GLOBAL), (148, CROP)):
+        arrow(156,y,164,y,color)
+    box(167,99,91,62,"#EDF0F4")
+    label(212.5,113,"Frozen DINOv2",9, bold=True,align="center")
+    label(212.5,128,"ViT-S/14",8, align="center")
+    label(212.5,146,"Shared encoder",7.4,MUTED,align="center")
+    for y, color in ((111,GLOBAL),(148,CROP)):
+        arrow(258,y,271,y,color)
+    box(274,96,143,30,"#EEF4F8")
+    box(274,133,143,30,"#E7F3F0")
+    label(280,105,"Global bank",8.6,GLOBAL,bold=True)
+    label(280,118,"Whole-image patches · 96 MiB",7.45)
+    label(280,142,"Expanded bank",8.6,CROP,bold=True)
+    label(280,155,"Global + crop patches · 480 MiB",7.45)
+    line([(417,111),(425,111),(425,148),(417,148)],MUTED)
+    arrow(425,129.5,437,129.5)
+    label(441,121,"Five grids",8.2,bold=True)
+    label(441,134,"of distances",8.2,bold=True)
+    label(1,177,"Each crop spans 60% of each axis. All views use 448 × 448 inputs and cosine nearest-neighbor retrieval on foreground patches.",7.65,MUTED)
+
+    line([(1,188),(503,188)],RULE,.75)
+    section(1,201,"C","Classify and localize the defect")
+    box(1,213,230,69,"#F8EEE8")
+    label(8,225,"Image decision",9.5,ACCENT,bold=True)
+    label(8,240,"Average the 11 largest distances per view.",7.7)
+    label(8,251,"Take the maximum over the five view scores.",7.7)
+    label(8,270,"NG",13.5,ACCENT,bold=True)
+    label(34,270,f"{score:.4f}  >  {cutoff:.4f} image cutoff",8.8,bold=True)
+    picture(239,220,46,heat)
+    picture(290,220,46,overlay)
+    label(262,275,"Heatmap",7.35,bold=True,align="center")
+    label(313,275,"Prediction",7.35,bold=True,align="center")
+    label(344,225,"Pixel localization",9.5,CROP,bold=True)
+    label(344,240,"Project crop maps to image space.",7.6)
+    label(344,251,"Take the maximum at each pixel.",7.6)
+    label(344,265,f"Red pixels exceed {pixel_cutoff:.4f}.",7.6)
+    label(344,276,"Heat scale: 0 to 2× pixel cutoff.",7.3,MUTED)
+
+    output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    metadata = {"Title": "Normal-only inspection pipeline on VisA"}
-    if output.suffix.lower() == ".pdf":
-        metadata["CreationDate"] = None
-    fig.savefig(output, dpi=300, metadata=metadata)
+    if output.suffix.lower() == ".svg":
+        with plt.rc_context({"svg.fonttype": "none"}):
+            fig.savefig(output, dpi=300, metadata={"Date": None})
+    else:
+        fig.savefig(output.with_suffix(".pdf"), dpi=300,
+                    metadata={"Title": "Five-view anomaly inspection on VisA", "CreationDate": None})
+        fig.savefig(output.with_suffix(".png"), dpi=300)
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    draw_pipeline(ROOT / "report/figures/inspection_pipeline.pdf")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-cache", action="store_true", help="Read original experiment artifacts.")
+    parser.add_argument("--output", type=Path,
+                        default=ROOT / "report/figures/inspection_pipeline.pdf")
+    args = parser.parse_args()
+    draw_pipeline(args.output, from_cache=args.from_cache)

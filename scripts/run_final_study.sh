@@ -18,12 +18,14 @@ else
   .venv/bin/python -m introcv.extract_features --corruption dark
   .venv/bin/python -m introcv.extract_features --corruption blur
   .venv/bin/python -m introcv.domain_robustness
+  .venv/bin/python -m introcv.study_instance_pooling --output results/instance_pooling
 fi
 .venv/bin/python -m introcv.final_analysis --repeats 200
 .venv/bin/python -m introcv.final_visuals
 .venv/bin/python -m introcv.audit_final_study
-.venv/bin/python -m introcv.plot_inspection_pipeline
+.venv/bin/python -m introcv.plot_inspection_pipeline --from-cache
 .venv/bin/python -m introcv.plot_model_architecture
+.venv/bin/python -m introcv.selective_inspection
 .venv/bin/python -m introcv.build_final_report
 tex_tool="${CV_STORAGE:-artifacts}/tools/tectonic"
 if [[ -x "$tex_tool" ]]; then

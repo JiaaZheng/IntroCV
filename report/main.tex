@@ -2,112 +2,110 @@
 \usepackage[pagenumbers]{cvpr}
 \usepackage[T1]{fontenc}
 \usepackage{times,graphicx,amsmath,amssymb,booktabs,xcolor}
-\usepackage[breaklinks,colorlinks,allcolors=blue]{hyperref}
+\usepackage{placeins,balance}
+\definecolor{linkteal}{HTML}{146560}
+\usepackage[breaklinks,colorlinks,allcolors={linkteal}]{hyperref}
 \def\confName{AIAA 3201}\def\confYear{2026}
-\title{Few-Shot Industrial Inspection with Frozen Features:\\Reproduction, Compression, and Reliability on VisA}
+\title{Few-Shot Industrial Inspection on VisA\\with Matched Global and Local Reference Views}
 \author{Jia Zheng\\\strut\and Hanting Wang\\\strut}
-\begin{document}\maketitle
+\begin{document}\maketitle\raggedbottom
 \begin{abstract}
-Industrial inspection must detect unfamiliar defects from scarce normal references and explain its decisions spatially. We implement classical, reconstruction, frozen-feature, and vision--language baselines on all twelve VisA categories, using disjoint reference, calibration, and test images. At eight references, adapted AnomalyDINO reaches 92.72\% image AUROC and 42.80\% pixel AP. Our Final study adds original-resolution crop views and an expanded normal-view bank, reaching 93.99\% and 45.05\%, while reducing the category-macro false-negative rate from 30.14\% to 25.31\%. Controlled query/bank ablations separate the two changes. We also examine defect-size recall and normal-calibration budgets. Crucially, aggregate improvements recover some defects but introduce new misses and false alarms. A traceable gallery presents 48 successes and failures with annotations, binary predictions, native-image details, and case-specific observations. These experiments support a measured reliability improvement, not a production-readiness claim. Code: \url{https://github.com/JiaaZheng/IntroCV}.
+A defect can occupy only a few patches when an entire product image is resized for inspection. We study whether closer views help a frozen DINOv2 detector, using eight normal references per product category and 64 additional normal images for threshold calibration. Across all twelve VisA categories, adding four overlapping query crops while keeping the original reference bank lowers image AUROC from 92.72\% to 86.94\%. Including matching normal crop views in the bank raises AUROC to 93.99\% and pixel average precision from 42.80\% to 45.05\%. At the calibrated operating point, the mean miss rate falls from 30.14\% to 25.31\%. The gain varies by product. The four multiple-instance categories retain a 41.00\% mean miss rate, motivating separate tests of local scoring and selective review. Code and results are available at \url{https://github.com/JiaaZheng/IntroCV}.
 \end{abstract}
 
 \section{Introduction}
-Manufacturers can collect defect-free products more readily than examples of every defect. From a few normal references, an inspector must decide whether to reject a new image and locate the suspected defect. Ordinary changes in texture, pose, arrangement, or background can also trigger a response. High ranking accuracy can therefore coexist with missed defects at the chosen rejection threshold.
+A line inspector has two decisions to make about a new product image. Is there enough evidence to reject the item? If so, where should a reviewer look? Normal examples are comparatively easy to collect, whereas rare manufacturing defects may be absent from training. Patch retrieval addresses both questions by measuring how far an observed patch lies from its closest normal example. Its spatial resolution, however, depends on how much of the product fits in one patch.
 
-Template registration and a compact autoencoder establish pixel-based baselines. Adapted AnomalyDINO~\cite{anomalydino} uses frozen DINOv2~\cite{dinov2} features. Released AnomalyCLIP~\cite{anomalyclip} weights provide a vision--language comparison. We vary reference count, feature layers, bank size, masking, score fusion, and test-image conditions.
-
-We test whether four overlapping crops help detect small defects. Two controls isolate the contributions of crop queries and expanded reference memory. Paired decisions and annotated details show which defects the extension recovers and which errors it introduces on the same benchmark.
+We investigate a simple change to this detector. Four overlapping crops give each local detail more patches, but also change the apparent scale of normal surfaces and edges. We compare three modifications of a whole-image baseline: adding query crops, expanding the normal bank, and combining both changes. We follow the same test images across configurations to identify defects that are recovered and others that become harder to detect. Finally, we examine whether localized evidence or a review band around the decision threshold can reduce automatic misses.
 
 \section{Related Work}
-MVTec AD~\cite{mvtec} and VisA~\cite{visa} provide normal-only inspection benchmarks with image and pixel annotations. PaDiM~\cite{padim} models patch distributions, while PatchCore~\cite{patchcore} uses normal-feature memory and coreset selection. DRAEM~\cite{draem} and CutPaste~\cite{cutpaste} motivate reconstruction and synthetic-anomaly alternatives. Our compact reconstruction baseline is deliberately limited and should not represent all trained anomaly detectors.
+VisA~\cite{visa} and MVTec AD~\cite{mvtec} pair normal training imagery with pixel-annotated test defects. PaDiM~\cite{padim} models local distributions, whereas PatchCore~\cite{patchcore} stores representative normal features. Our detector follows AnomalyDINO~\cite{anomalydino}, which searches frozen DINOv2~\cite{dinov2} descriptors after reference rotation and foreground masking. We test how the spatial views in that memory affect retrieval.
 
-DINOv2~\cite{dinov2} supplies reusable visual descriptors. AnomalyDINO~\cite{anomalydino} combines patch retrieval, reference rotations, and foreground control. AnomalyCLIP~\cite{anomalyclip} learns object-agnostic normal/abnormal prompts using CLIP~\cite{clip}. We use its MVTec-trained checkpoint designated for VisA testing, without target-category training. EfficientAD~\cite{efficientad} motivates measuring cost, and MVTec AD 2~\cite{mvtec2} motivates small-defect and acquisition-shift analysis. Segment Anything~\cite{sam} is a possible future foreground alternative; our implemented mask is AnomalyDINO's PCA procedure.
+CutPaste~\cite{cutpaste} and DRAEM~\cite{draem} use synthetic defects to learn discriminative or reconstruction-based signals. Our compact autoencoder supplies a normal-only reconstruction comparison. AnomalyCLIP~\cite{anomalyclip} uses learned normal and abnormal prompts with CLIP~\cite{clip}; we evaluate its released MVTec-trained weights on VisA. EfficientAD~\cite{efficientad} motivates measuring inspection cost alongside accuracy. MVTec AD~2~\cite{mvtec2} highlights acquisition changes and small defects. Segment Anything~\cite{sam} offers promptable segmentation; here we retain the original detector's PCA foreground mask to keep the crop comparison controlled.
 
-\section{Methods}
+\section{Inspection Method}
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{figures/inspection_pipeline.pdf}
-\caption{Normal-only inspection pipeline. (A) Each category has its own banks and thresholds. (B) The global PCA foreground mask restricts patch matching in the whole image and in each crop. (C) A cashew test image exceeds the image cutoff and is rejected (NG). The heatmap shows where the model responded. Red pixels exceed the separately calibrated pixel threshold $\tau_p$. VisA~\cite{visa}, CC BY 4.0.}\label{fig:pipeline}
+\caption{Five-view inspection of a VisA cashew. Eight normal images supply both banks. A separate set of 64 normal images calibrates both outputs after view aggregation. The original branch queries the global bank; the four local views query the expanded bank. For image 084 the score exceeds the image threshold. Red marks pixels above the independent localization threshold. VisA~\cite{visa}, CC BY 4.0.}\label{fig:pipeline}
 \end{figure*}
-Figure~\ref{fig:pipeline} shows the eight-reference detector. The baseline uses the whole image and the global bank. The extension also matches four crops against a bank of normal whole-image and crop descriptors.
 
-\subsection{Information budget and classical baselines}
-For each category, $k\in\{1,2,4,8\}$ normal references build the detector, and 64 additional normal training images calibrate decisions. These sets are disjoint from the official test set. The shot count describes references, not the entire normal-data budget. Defect labels and masks enter evaluation and post-hoc explanation only.
-
-The template baseline selects the closest reference on a $32\times32$ thumbnail, estimates Euclidean ECC alignment, and combines absolute RGB and SSIM differences with smoothing. Failed registration falls back to the unaligned reference. The autoencoder has 280,387 parameters, four stride-two encoder stages and a mirrored decoder. It receives only the eight references, deterministic flips, and 300 Adam updates with an MSE objective. The mean absolute residual is its anomaly map. These baselines expose limited normal coverage and appearance sensitivity.
-
-\subsection{Frozen patch retrieval}
-
-\begin{figure*}[!t]
-\centering\includegraphics[width=\textwidth]{figures/model_architecture.pdf}
-\caption{Architecture of the eight-reference crop detector on VisA PCB3, image 026. (A) Every view passes through the same ViT-S/14. Colors in the descriptor grid show its first three principal components for illustration. Retrieval uses all 384 dimensions and excludes the class token. (B) Each foreground patch is compared with its nearest normal neighbor. The five distance grids and (C) the merged heatmap share a scale from black (zero) to yellow (twice the pixel cutoff). The image decision pools patch distances before smoothing. VisA~\cite{visa}, CC BY 4.0.}\label{fig:architecture}
-\end{figure*}
-Figure~\ref{fig:architecture} follows a test image through the encoder and shows the patch distances used for scoring and localization.
-A square $448\times448$ input yields $32\times32$ DINOv2 ViT-S/14 patch descriptors of dimension 384. Eight rotations of each of eight reference images produce 65,536 normal descriptors, occupying 96 MiB in FP32. L2-normalized query $q_p$ is scored against memory $\mathcal M$ by exact cosine nearest-neighbor distance:
+\subsection{Global patch retrieval}
+Each product category has its own memory and calibration set (Fig.~\ref{fig:pipeline}). The frozen DINOv2 ViT-S/14 encodes a $448\times448$ view into $32\times32$ spatial descriptors of dimension 384. With eight references and eight in-plane rotations per reference, the global bank contains 65,536 descriptors (96 MiB in FP32). Let $q_p$ be a normalized query descriptor at foreground patch $p$. Its distance to the normalized bank $\mathcal M$ is
 \begin{equation}
- d_p=1-\max_{m\in\mathcal M}q_p^\top m.
+d_p=1-\max_{m\in\mathcal M}q_p^\top m.
 \end{equation}
-The official PCA mask uses last-block features to suppress test-image background; the reference bank remains unmasked. Distances are interpolated and Gaussian-smoothed into a map. The image score averages the largest $\lceil0.01P\rceil$ distances, or 11 of 1,024 patches. Upstream rounds down to ten; square geometry and shared mask resolution are additional documented adaptations.
+The upstream last-block PCA mask restricts query patches. Background distances are zero and the reference bank includes all patches. A view's image score is the mean of its 11 largest distances, the ceiling of 1\% of 1,024 patches. Interpolation and Gaussian smoothing produce the localization map. The original AnomalyDINO implementation rounds the tail size down to ten.
 
-Chunked GPU retrieval agrees with checked FAISS distances to $2.83\times10^{-7}$. Last-layer extraction agrees with the official wrapper on checked inputs. Neither result means that our complete evaluation protocol is paper-identical.
+\subsection{Matched local views}
+On each axis, the intervals $[0,0.6]$ and $[0.4,1]$ define four overlapping windows in the original image. We resize each crop independently to $448\times448$ and apply the same encoder. Projecting the global foreground mask into each crop keeps the foreground rule fixed. The same windows and rotations on the eight reference images supply normal crop descriptors. Together with the global descriptors they form a 327,680-vector expanded bank (480 MiB).
 
-\subsection{Vision--language comparison and prior extensions}
-We load the official CLIP ViT-L/14 base weights and released MVTec-trained AnomalyCLIP prompt checkpoint, following its documented prompt settings and last-layer scoring. It receives no target-category training examples, but its operating threshold uses target normal calibration. A batched-expression check agrees with the upstream single-image expression within $10^{-3}$.
+The whole-image branch always retains its original score in the full detector. Each crop is scored against the expanded bank. The image score is the maximum across the five view scores. For localization we project the four smoothed maps back to their original windows and take a pixelwise maximum with the global map. The two controls change only query views or only the global branch's bank (Table~\ref{tab:cropablation}).
 
-Multi-layer descriptors average normalized blocks 4, 8, and 12. Memory variants retain a random 25\% or select at most 2,048 coverage vectors after fixed projection. Further ablations remove rotation or PCA masking. A fixed equal-weight image-score fusion standardizes DINO and CLIP scores using normal calibration statistics. Fusion leaves DINO pixel maps unchanged and runs two backbones. These are empirical extensions of existing ideas, not architectural novelty claims.
-
-\subsection{Original-resolution crop views}
-The new intervention combines the unchanged global branch with four fixed overlapping crops. In normalized coordinates, the horizontal and vertical intervals are $[0,0.6]$ and $[0.4,1]$. Each crop is taken from the original RGB pixels and separately resized to 448; crop locations never use defect annotations. The same four views and eight rotations are applied to the same normal references. Combining global and crop descriptors gives 327,680 vectors, or 480 MiB.
-
-The crop branch uses this expanded bank. We project the original global PCA foreground mask into each crop, avoiding a new tile-specific segmentation rule. Each crop produces a score by the same top-tail pooling. The final image score is the maximum of the global and four crop scores. Crop maps are projected back and max-combined with the global map. We recalibrate \emph{after whole-image aggregation}; a per-crop false-alarm target would not control the final image decision.
-
-This intervention changes both query views and normal-view coverage. We therefore add two controls: cropped queries with the original 96-MiB bank, and global queries alone with the expanded 480-MiB bank. All four configurations use identical reference identities and test images, with separate normal-only calibration. The backbone stays frozen.
-
-\subsection{Thresholds}
-For sorted normal image scores with $n$ calibration samples, our existing rule uses
+\subsection{Calibration and comparison methods}
+We sort the $n$ normal calibration scores after view aggregation and set the image cutoff to
 \begin{equation}
- j=\min\{n,\lceil(n+1)(1-0.05)\rceil\},\qquad \tau=S^{\rm cal}_{(j)}.
+\tau=S^{\mathrm{cal}}_{(j)},\quad j=\min\{n,\lceil0.95(n+1)\rceil\}.
 \end{equation}
-The image is anomalous when $S>\tau$. A separate normal-pixel 99.5th percentile defines displayed binary maps. These are nominal calibration targets, not guaranteed test error rates. For small $n$, the corrected index can exceed $n$ and our implementation clips to the maximum, which limits attainable operating points.
+We reject an image when $S>\tau$. At $n=64$, the cutoff is the 62nd ordered score. Separately, the 99.5th percentile of normal calibration pixels sets the localization cutoff. These thresholds allow a localized response and an accepted image decision to coexist.
 
-\section{Experimental Protocol}
-We use VisA's official one-class split: 10,821 source images in twelve categories and 2162 held-out test images. The six required categories are candle, capsules, cashew, chewinggum, fryum, and pipe\_fryum. A seed-3407 permutation reserves the last 64 normal training images for calibration. Reference selection $s\in\{0,1,2\}$ takes indices $[sk,(s+1)k)$ from the remaining pool. Different shot counts are not necessarily nested.
+The template baseline selects a reference at $32\times32$, registers it with Euclidean ECC, and scores smoothed RGB and SSIM differences. Registration failure uses the unaligned reference. The 280,387-parameter autoencoder uses deterministic flips and 300 Adam updates on the eight references, then scores the absolute reconstruction residual. The zero-shot AnomalyCLIP scorer uses official CLIP ViT-L/14 and prompt weights with no VisA training. It uses the same normal calibration budget. Additional DINO comparisons average normalized blocks 4, 8, and 12, compress the bank by random or coverage sampling, or remove foreground masking or reference rotations. DINO--CLIP fusion averages the two standardized image scores using normal calibration statistics and retains DINO's pixel map.
 
-All methods use square 448-pixel inputs and $256\times256$ evaluation masks. GT masks use nearest-neighbor resizing; maps use bilinear resizing. No anomalous mask becomes empty at this resolution. We report image AUROC/AP, pixel AUROC/AP, AUPRO over FPR 0--0.30 with four-connected regions and 4,096 bins, and actual image FPR/FNR. Category metrics are macro-averaged within each reference selection; mean and sample SD summarize three such averages, not independent test-set confidence intervals.
-
-The original suite contains 456 audited category/shot/selection/condition runs. The Final crop study adds 36 full interventions and 72 query/bank ablation runs. The all-category domain stress test evaluates 72 perturbed configurations, reproducing twelve earlier settings and adding sixty, for 624 distinct configurations overall. A separate calibration-budget study uses 200 nested subset draws of 8/16/32/64 images within the existing normal calibration set, holding scores, bank, and test set fixed. These 28,800 threshold evaluations are not additional model-training runs or independent acquisition cohorts.
-
-Small-defect analysis groups anomalies by GT area at the declared evaluation resolution: at most 0.1\%, 0.1--0.5\%, 0.5--2\%, and above 2\%. Recall pools images within each bin, then summarizes three reference selections. Size bins are evaluation-only. Visual ROIs use the largest GT component for anomalies or the response maximum for normal images, solely for explanation. Inference always uses the fixed crop grid.
-
-For domain analysis, we explicitly group cashew, chewinggum, fryum, and pipe\_fryum as single objects; candle, capsules, macaroni1, and macaroni2 as multiple instances; and pcb1--pcb4 as circuit boards. These are analysis groups, not official domain labels. Every group contains four categories with three reference selections. Global DINO is tested under clean inputs, intensity $\times0.65$, and Gaussian blur $\sigma=1.5$ at model resolution. References, calibration, labels, and thresholds stay clean and fixed. Each category retains its own references; this is not unseen-category or shared-memory transfer.
-
-\section{Results}
-\subsection{Main comparison and category variation}
-Table~\ref{tab:main} compares all twelve categories. Frozen DINO features substantially outperform our constrained pixel baselines. Multi-layer descriptors improve aggregate localization; fixed DINO--CLIP fusion changes image ranking without changing localization. Our crop intervention raises image AUROC to 93.99\% and pixel AP to 45.05\%. Its mean FNR is 25.31\%, compared with 30.14\% for global DINO, while FPR changes from 5.41\% to 4.89\%.
-
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{All twelve VisA categories. Percentages are category-macro mean $\pm$ SD over three reference selections, except fixed AnomalyCLIP. Parentheses count normal references; all methods additionally use 64 normal calibration images. Image fusion retains global DINO pixel maps.}\label{tab:main}
-\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}\toprule
-Method (references) & Image AUROC & Image AP & Pixel AUROC & Pixel AP & AUPRO & FNR \\\midrule
-Template + ECC (8) & 67.96$\pm$0.59 & 73.00$\pm$0.41 & 79.36$\pm$0.15 & 10.46$\pm$0.42 & 49.70$\pm$0.31 & 79.28$\pm$2.47 \\
-Compact autoencoder (8) & 62.24$\pm$0.57 & 68.51$\pm$0.63 & 79.18$\pm$0.76 & 5.42$\pm$0.51 & 57.88$\pm$0.24 & 80.33$\pm$1.42 \\
-AnomalyCLIP (0) & 83.16 & 85.52 & 95.52 & 21.33 & 86.37 & 51.08 \\
-Global DINO (8) & 92.72$\pm$0.24 & 93.57$\pm$0.10 & 98.42$\pm$0.02 & 42.80$\pm$0.43 & 94.24$\pm$0.09 & 30.14$\pm$1.35 \\
-Multi-layer (8) & 93.34$\pm$0.46 & 93.57$\pm$0.50 & 98.39$\pm$0.01 & 44.47$\pm$0.54 & 94.88$\pm$0.15 & 29.42$\pm$2.24 \\
-DINO--CLIP image fusion (8) & 93.42$\pm$0.07 & 94.37$\pm$0.06 & 98.42$\pm$0.02 & 42.80$\pm$0.43 & 94.24$\pm$0.09 & 27.11$\pm$0.68 \\
-Global + crops (8) & 93.99$\pm$0.20 & 94.45$\pm$0.29 & 98.51$\pm$0.00 & 45.05$\pm$0.41 & 95.78$\pm$0.04 & 25.31$\pm$1.58 \\
-\bottomrule\end{tabular}}\end{table*}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}\toprule
+Method (references) & Image AUROC & Image AP & Pixel AUROC & Pixel AP & AUPRO & FPR & FNR \\\midrule
+Template + ECC (8) & 67.96$\pm$0.59 & 73.00$\pm$0.41 & 79.36$\pm$0.15 & 10.46$\pm$0.42 & 49.70$\pm$0.31 & 5.75$\pm$1.43 & 79.28$\pm$2.47 \\
+Compact autoencoder (8) & 62.24$\pm$0.57 & 68.51$\pm$0.63 & 79.18$\pm$0.76 & 5.42$\pm$0.51 & 57.88$\pm$0.24 & 5.11$\pm$0.99 & 80.33$\pm$1.42 \\
+AnomalyCLIP (0) & 83.16 & 85.52 & 95.52 & 21.33 & 86.37 & 5.40 & 51.08 \\
+Global DINO (8) & 92.72$\pm$0.24 & 93.57$\pm$0.10 & 98.42$\pm$0.02 & 42.80$\pm$0.43 & 94.24$\pm$0.09 & 5.41$\pm$1.15 & 30.14$\pm$1.35 \\
+Multi-layer (8) & 93.34$\pm$0.46 & 93.57$\pm$0.50 & 98.39$\pm$0.01 & 44.47$\pm$0.54 & 94.88$\pm$0.15 & 4.99$\pm$0.53 & 29.42$\pm$2.24 \\
+DINO--CLIP image fusion (8) & 93.42$\pm$0.07 & 94.37$\pm$0.06 & 98.42$\pm$0.02 & 42.80$\pm$0.43 & 94.24$\pm$0.09 & 5.39$\pm$0.71 & 27.11$\pm$0.68 \\
+Global + crops (8) & 93.99$\pm$0.20 & 94.45$\pm$0.29 & 98.51$\pm$0.00 & 45.05$\pm$0.41 & 95.78$\pm$0.04 & 4.89$\pm$0.77 & 25.31$\pm$1.58 \\
+\bottomrule\end{tabular}}
+\end{table*}
 
-Figure~\ref{fig:shots} shows the existing reference-count study. More references generally improve normal coverage, with category-dependent gains. At eight references, the six required categories give a more favorable baseline result (96.23\% image AUROC, 49.75\% pixel AP) than all twelve. Crops reach 97.70\% image AUROC on that subset. We report the expanded benchmark to avoid generalizing a favorable subset to all products.
+\section{Experimental Protocol}
+We use the official VisA one-class split across all twelve categories, with 2162 held-out test images. A seed-3407 permutation reserves 64 normal training images per category for calibration. From the remaining pool, reference selection $s\in\{0,1,2\}$ uses indices $[sk,(s+1)k)$ for $k\in\{1,2,4,8\}$. Selections across shot counts need not be nested. Labels and masks are used for evaluation and retrospective case analysis. The crop grid is fixed before scoring.
+
+All methods use $448\times448$ inputs. Pixel evaluation uses $256\times256$ maps with bilinear score interpolation and nearest-neighbor ground-truth resizing. Every anomalous image retains at least one labeled pixel. We measure image and pixel AUROC and average precision (AP), region overlap (AUPRO, integrated to 0.30 FPR with four-connected regions and 4,096 bins), and image false-positive and false-negative rates (FPR and FNR). Main results average categories equally within each selection and report the mean and sample SD over the three selections. This SD measures sensitivity to reference choice. For size-specific recall we pool defects within each ground-truth area bin before averaging selections.
+
+We group cashew, chewinggum, fryum and pipe\_fryum as single objects; candle, capsules, macaroni1 and macaroni2 as multiple instances; and pcb1--pcb4 as circuit boards. Each product keeps its own reference bank. For the global detector we also darken test inputs by a factor of 0.65 or apply Gaussian blur ($\sigma=1.5$ at model resolution), retaining the clean references and thresholds. The original 624-configuration audit covers the baseline, crop controls and stress tests. Follow-up analyses below identify their own sample and calibration budgets.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{figures/report_fewshot.pdf}
-\caption{Reference-count study for global DINO. Error bars describe reference-selection variation after category-macro averaging. Input geometry, splits, and evaluators stay fixed.}\label{fig:shots}
+\caption{Global DINO as the number of normal reference images increases. Each point averages categories equally. Error bars show sample SD across three reference selections. Each category has 64 additional normal calibration images throughout.}\label{fig:shots}
 \end{figure*}
 
-\begin{table}[t]
+\section{Results}
+\subsection{Matching normal views changes the outcome}
+
+At eight references the global DINO detector reaches 92.72\% image AUROC and 42.80\% pixel AP on all twelve categories (Table~\ref{tab:main}). The normal-reference template and autoencoder reach 67.96\% and 62.24\% image AUROC. Using additional DINO layers improves pixel AP. Adding CLIP to the image score improves image ranking while leaving localization unchanged. Across one to eight references, global DINO rises from 85.57\% to 92.72\% image AUROC (Fig.~\ref{fig:shots}); the six required categories reach 96.23\% at eight references.
+
+
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Per-category mean over three selections, in percent. G: global DINO. C: global + crops. Complete metrics and SDs are in the CSV.}\label{tab:categories}
+\captionof{table}{Banks queried by each branch. Every setting includes a global query. A dash omits the crop branch. Each setting uses the same 64 normals to calibrate its merged score. MiB describes the largest bank in the setting.}\label{tab:cropablation}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}\toprule
+Global query & Crop queries & MiB & AUROC & FPR & FNR \\\midrule
+Global & --- & 96 & 92.72 & 5.41 & 30.14 \\
+Global & Global & 96 & 86.94 & 4.06 & 45.56 \\
+Expanded & --- & 480 & 92.83 & 5.79 & 27.97 \\
+Global & Expanded & 480 & 93.99 & 4.89 & 25.31 \\
+\bottomrule\end{tabular}}
+\end{minipage}\par\medskip
+
+Adding local queries with the original bank lowers AUROC to 86.94\%. Expanding the bank for the whole-image query alone gives 92.83\%. With local queries matched to the expanded bank, AUROC reaches 93.99\%, pixel AP rises to 45.05\%, and FNR falls from 30.14\% to 25.31\% (Table~\ref{tab:cropablation}). The controls suggest a matching requirement: changing the apparent scale of the test surface also changes which normal examples make an appropriate comparison.
+
+\subsection{Which defects change decisions?}
+Crops increase recall from 49.28\% to 53.23\% for the 372 defects occupying at most 0.1\% of the image, and from 72.36\% to 80.12\% in the 0.1--0.5\% bin. Among the 92 defects occupying more than 2\%, recall falls from 93.48\% to 91.30\%. On average per reference selection, crops recover 131.7 previous misses and introduce 73.7 new ones; 31.0 false alarms disappear and 25.3 appear. Figure~\ref{fig:croppairs} shows an example of each direction of change.
+
+The mean miss rate across the four multiple-instance categories stays at 41.00\% for both detectors. Within that group, however, the macaroni2 rate rises from 68.67\% to 91.00\%. On pcb3 it falls from 45.67\% to 25.00\% (Table~\ref{tab:categories}). Category averages combine variation in geometry, defects and normal coverage.
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\centering\small\setlength{\tabcolsep}{4pt}
+\captionof{table}{Per-category mean over three selections, in percent. G: global DINO. C: global + crops. Complete metrics and SDs are in the CSV.}\label{tab:categories}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
 Category & G AUROC & C AUROC & G FNR & C FNR \\\midrule
 candle & 94.80 & 95.84 & 19.33 & 14.00 \\
@@ -122,120 +120,91 @@ pcb2 & 88.93 & 92.21 & 36.00 & 36.33 \\
 pcb3 & 90.50 & 93.78 & 45.67 & 25.00 \\
 pcb4 & 97.27 & 97.51 & 15.67 & 19.00 \\
 pipe\_fryum & 95.53 & 97.97 & 20.67 & 9.33 \\
-\bottomrule\end{tabular}}\end{table}
-
-Per-category results (Table~\ref{tab:categories}) also prevent an aggregate improvement from hiding regressions. On clean multiple-instance categories, mean FNR is 41.00\% for global DINO and 41.00\% for crops. The overall crop gain therefore does not imply a uniform improvement across domains. Category differences combine geometry, defect types, backgrounds, and normal coverage; these data do not causally isolate one physical factor.
-
-\subsection{Crop views versus bank coverage}
-Table~\ref{tab:cropablation} separates higher-resolution query views from expanded reference views. Crop queries with the original bank give 86.94\% AUROC and 45.56\% FNR. Expanding the bank alone gives 92.83\% AUROC and 27.97\% FNR. The combination gives 93.99\% AUROC and 25.31\% FNR, showing that matched normal-view coverage matters alongside query detail. The full system is therefore described as a combined intervention. It does not prove that merely enlarging an interpolated heatmap helps.
-
-\begin{table}[t]
-\centering\small\setlength{\tabcolsep}{4pt}
-\caption{Crop/bank controls on all twelve categories, eight references and three selections. Each configuration recalibrates its final image score using the same 64 normal images. Rates are percentages.}\label{tab:cropablation}
-\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
-Queries / normal bank & MiB & AUROC & FPR & FNR \\\midrule
-Global / original bank & 96 & 92.72 & 5.41 & 30.14 \\
-Crops / original bank & 96 & 86.94 & 4.06 & 45.56 \\
-Global / expanded bank & 480 & 92.83 & 5.79 & 27.97 \\
-Crops / expanded bank & 480 & 93.99 & 4.89 & 25.31 \\
-\bottomrule\end{tabular}}\end{table}
-
-The baseline's pooled recall is 49.28\% for the 372 anomalies whose mask area is at most 0.1\%, versus 93.48\% for the 92 anomalies above 2\%. Crops raise tiny-defect recall to 53.23\% and recall in the 0.1--0.5\% bin from 72.36\% to 80.12\%. However, large-defect recall changes to 91.30\%. Thus, the intervention helps small defects on average without eliminating structural or larger-region failures.
-
-Across complete test sets, crops recover 131.7 baseline misses per reference selection on average, but introduce 73.7 new misses. They remove 31.0 baseline false alarms and introduce 25.3 new ones. These paired counts describe real changes on the same images, rather than a difference between unpaired example galleries. Figure~\ref{fig:croppairs} illustrates both a recovered defect and a new miss.
+\bottomrule\end{tabular}}
+\end{minipage}\par\medskip
 
 \begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/report_crop_pair.png}
-\caption{Matched crop benefit and regression, selection zero. Each transition uses the median absolute change in score/threshold ratio. Cyan outlines are GT. Heat colors are fixed to 0--2 times each method's normal-calibrated pixel threshold. Titles report score/image-threshold ratios. These post-hoc illustrations do not select model settings. VisA~\cite{visa}, CC BY 4.0.}\label{fig:croppairs}
+\centering\includegraphics[width=.93\textwidth]{figures/report_crop_pair.png}
+\caption{A recovered defect and a newly missed defect on the same reference selection. Cyan outlines mark the annotation. Heat colors span zero to twice each detector's normal-calibrated pixel threshold. The image titles give score divided by image threshold; values above one trigger rejection. Each example is the median absolute change in this ratio within its transition group. VisA~\cite{visa}, CC BY 4.0.}\label{fig:croppairs}
 \end{figure*}
 
-Crop views require five image encodings including the global view, and bank storage grows from 96 to 480 MiB. The measured four-crop extraction/cache pipeline averages 24.50 ms per image, including decoding and cache writes; crop scoring and map merging add 28.75 ms, excluding the unchanged global branch and mask preparation. These measurements are not an isolated end-to-end latency comparison.
+\subsection{Retrieval cost and memory}
+The global and expanded banks contain 96 and 480 MiB of descriptors, respectively. Four extra encodings cost 24.50 ms per image in the measured extraction pipeline, including decoding and cache writes. Local search and map merging take a further 28.75 ms, excluding the global branch and mask preparation. Table~\ref{tab:memory} measures cached search separately. End-to-end online latency requires a separate measurement. Removing PCA masking reduces global image AUROC to 89.51\%.
 
-\subsection{Memory and foreground control}
-The prior memory study (Table~\ref{tab:memory}) trades accuracy for much smaller banks. Removing PCA masking lowers all-category image AUROC to 89.51\%, while removing rotation leaves image AUROC near the baseline but slightly reduces pixel AP. These results support category-dependent component analysis rather than assuming every recipe element always helps.
-
-\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
-\caption{Bank size and isolated cached-feature search, averaged over twelve categories. Timing excludes feature extraction and masking. Accuracy averages three reference selections.}\label{tab:memory}
-\begin{tabular}{lrrrr}\toprule Bank & MiB & Search ms & AUROC & Pixel AP \\\midrule
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\centering\small\setlength{\tabcolsep}{4pt}
+\captionof{table}{Bank size and cached search time, averaged across twelve categories. Timings exclude encoding and masking.}\label{tab:memory}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
+Bank & MiB & Search ms & AUROC & Pixel AP \\\midrule
 Full & 96 & 1.85 & 92.72 & 42.80 \\
 Random 25\% & 24 & 0.67 & 91.57 & 41.45 \\
-Coverage 2048 & 3 & 0.37 & 91.91 & 41.39 \\\bottomrule\end{tabular}\end{table}
+Coverage 2048 & 3 & 0.37 & 91.91 & 41.39 \\
+\bottomrule\end{tabular}}
+\end{minipage}\par\medskip
 
-\subsection{Calibration budget and image shifts}
-Changing only the calibration subset leaves every DINO test score and AUROC unchanged. Table~\ref{tab:calbudget} shows substantial operating-point changes. The effect is not monotonic: at 32 samples the corrected quantile is the maximum, whereas at 64 it is the 62nd order statistic. More conservative thresholds reduce false alarms while increasing misses. The 64-image draw SD is zero because every draw uses the same complete set, not because its threshold has no population uncertainty.
-
-\begin{table}[t]
+\subsection{Thresholds under limited calibration and blur}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Normal calibration subsets: 200 draws within the existing 64-image pool. Values are test category-macro rates (percent), mean $\pm$ calibration-draw SD, not new-population uncertainty. Test AUROC is fixed at 92.72\%.}\label{tab:calbudget}
+\captionof{table}{Normal calibration subsets: 200 draws within the existing 64-image pool. Values are test category-macro rates (percent), mean $\pm$ calibration-draw SD, not new-population uncertainty. Test AUROC is fixed at 92.72\%.}\label{tab:calbudget}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrr}\toprule
 Calibration images & FPR & FNR \\\midrule
 8 & 11.55$\pm$1.62 & 24.95$\pm$2.91 \\
 16 & 6.44$\pm$0.95 & 33.04$\pm$2.82 \\
 32 & 3.37$\pm$0.52 & 42.07$\pm$2.60 \\
 64 & 5.41$\pm$0.00 & 30.14$\pm$0.00 \\
-\bottomrule\end{tabular}}\end{table}
+\bottomrule\end{tabular}}
+\end{minipage}\par\medskip
 
-\subsection{Robustness across object domains}
-The complete domain study (Table~\ref{tab:domains}, Figure~\ref{fig:domains}) covers all twelve VisA categories. It extends the earlier required-six, selection-zero stress test to three selections and includes every PCB. Clean single-object, multiple-instance, and PCB image AUROCs are 96.36\%, 89.78\%, and 92.00\%, respectively. Their FNRs are 17.67\%, 41.00\%, and 31.75\%. Thus, the same frozen-feature recipe behaves differently across object configurations.
+Drawing smaller calibration subsets changes FPR and FNR at fixed image AUROC (Table~\ref{tab:calbudget}). We used 200 nested draws per budget within the same 64 normal images. At 32 images the corrected quantile selects the maximum; at 64 it selects the 62nd ordered score. The 64-image result has zero variation across draws because every draw uses the entire pool.
 
-\begin{table}[t]
+Under blur, the largest false-alarm increase occurs in multiple instances: FPR changes from 4.42\% to 12.36\%, while image AUROC changes from 89.78\% to 89.84\%. The synthetic stress test keeps the clean-normal cutoff fixed across all three product groups. The blur result illustrates how a nearly unchanged ranking can conceal a sizeable increase in false alarms. These controlled shifts were evaluated on global DINO. Real capture conditions and crop-model robustness under shift remain open.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.88\textwidth]{figures/report_success_failure.png}
+\caption{Global DINO outcomes for reference selection zero. Left to right: image, annotated detail, response detail and thresholded pixel prediction. Cyan indicates the ground-truth boundary. The example zooms use annotations or a response peak for illustration only. VisA~\cite{visa}, CC BY 4.0.}\label{fig:cases}
+\end{figure*}
+
+\section{Follow-up Experiments}
+\subsection{Can local pooling recover multi-instance defects?}
+We recomputed the global branch on 760 test images and 256 held-out normal calibration images from four categories, using each of the three original eight-reference selections. Two alternatives to the global top-11 mean were fixed for a capsules pilot and retained when extending the study. The first takes the largest mean in any $2\times2$ patch window. The second takes the largest top-1\% mean across four-connected foreground components of at least four patches (ceil rounding, global fallback). Each readout has its own normal-only cutoff.
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Object-domain stress test for global DINO: all twelve categories, four per group, three reference selections. Clean normal thresholds remain fixed. Category-macro means, percent; SDs are in the CSV.}\label{tab:domains}
+\captionof{table}{Regenerated global DINO on the four multiple-instance categories. Each readout uses the same patch scores and its own normal calibration. Entries are category-macro means across three reference selections, in percent.}\label{tab:pooling}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
-Domain & Condition & AUROC & FPR & FNR \\\midrule
-Single & clean & 96.36 & 4.33 & 17.67 \\
-Single & dark & 96.21 & 4.33 & 17.83 \\
-Single & blur & 95.70 & 11.50 & 12.08 \\
-Multiple & clean & 89.78 & 4.42 & 41.00 \\
-Multiple & dark & 89.86 & 4.69 & 41.42 \\
-Multiple & blur & 89.84 & 12.36 & 27.92 \\
-PCB & clean & 92.00 & 7.48 & 31.75 \\
-PCB & dark & 92.30 & 6.89 & 30.08 \\
-PCB & blur & 91.12 & 6.06 & 32.83 \\
-\bottomrule\end{tabular}}\end{table}
+Image readout & AUROC & AP & FPR & FNR \\\midrule
+Global top-11 & 89.80 & 90.29 & 4.50 & 41.00 \\
+Local $2\times2$ & 90.46 & 91.41 & 2.86 & 44.25 \\
+Component tail & 90.02 & 91.03 & 4.22 & 41.58 \\
+\bottomrule\end{tabular}}
+\end{minipage}\par\medskip
 
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/object_domain_robustness.png}
-\caption{Global DINO across all three analysis domains, all twelve categories, and three reference selections. Bars show equal-category means and reference-selection SDs. Darkening and blur never recalibrate the clean-normal threshold. Similar AUROC does not imply a stable false-alarm operating point.}\label{fig:domains}
-\end{figure*}
+Local windows reduced false alarms but increased misses (Table~\ref{tab:pooling}). Component pooling recovered 57 previous misses and introduced 64 across the 2,280 image--selection decisions. Only 13 of 160 capsule test images had two or more retained foreground components. Foreground connectivity is therefore a weak proxy for individual capsules in this pipeline. All paired comparisons use the same regenerated baseline, which matches 759 of 760 released binary decisions for selection zero.
 
-Under blur, the largest false-alarm increase occurs in multiple instances: FPR changes from 4.42\% to 12.36\%, while image AUROC changes from 89.78\% to 89.84\%. Cross-domain differences also combine defect types and normal coverage; they do not isolate object geometry as a physical cause. These tests use only VisA. They are synthetic perturbations, not real acquisition shifts. The crop variant is compared by domain on clean inputs in the supplementary CSV/figure; robustness under these corruptions is measured for the global baseline only.
+\subsection{How much inspection can be deferred to review?}
+On the published clean scores from reference selection zero, we allow three outcomes. For category cutoff $\tau$ and a fixed factor $f$, scores $S\leq\tau/f$ are accepted automatically, scores $S>f\tau$ are rejected automatically, and the intervening items go to review. At $f=1$ this reproduces the original binary decisions. We evaluated five fixed factors from 1.00 to 1.50 on the same 2,162 images for both detectors.
 
-\section{Visualization and Failure Analysis}
-\subsection{Success and failure evidence}
-Figure~\ref{fig:cases} explicitly contrasts detected defects (TP), accepted normal images (TN), missed defects (FN), and false alarms (FP). Native-image zooms make thin annotations visible. Binary maps distinguish a colorful response from a thresholded prediction. The caption separates the image score ratio from pixel-map thresholds.
+At the prespecified factor $f=1.20$, the five-view detector routes 577 images to review (26.56\% category-macro). Automatically accepted defects fall from 312 to 156 of 1,200. The remaining automatic miss rate is 13.00\% (95\% stratified image-bootstrap interval 11.50--14.58\%). Uniform random deferral at the same within-category workload gives an expected 19.68\% automatic miss rate. Figure~\ref{fig:review} gives all five operating points for both detectors. Review outcomes and production prevalence were unobserved.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/report_success_failure.png}
-\caption{Four outcomes for global DINO, selection zero. Columns: input, native detail with GT, response detail with GT, and binary prediction detail. Cyan is the defect outline; normal images have no GT defect. $S/\tau$ describes the image decision. Detail ROIs are for explanation only, and the heat scale is fixed to the normal-calibrated pixel threshold. Full six-panel pages and case-specific observations are provided for 48 examples. VisA~\cite{visa}, CC BY 4.0.}\label{fig:cases}
-\end{figure*}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\centering\includegraphics[width=\columnwidth]{figures/selective_review.pdf}
+\captionof{figure}{Review workload and remaining automatically accepted defects, clean VisA, reference selection zero. Each point uses a fixed band factor. The dashed comparison defers the same number of items uniformly at random within each category. The miss-rate denominator includes all defects, including those sent for review.}\label{fig:review}
+\end{minipage}\par\medskip
 
-The gallery contains 24 successes (one TP and TN per category) and 24 errors across all twelve categories. Successes use the median absolute normalized decision margin within each category/outcome. Errors use up to two entries per category from the original category/error-balanced catalog, then fill remaining slots in catalog order to reach 24. The catalog's margin-ranking rule is disclosed. These are explanatory selections, not an unbiased estimate of the confusion matrix. All 2,162 selection-zero images remain in the diagnostic table. We visually inspected every displayed panel and stored source IDs, observations, hypotheses, and selection provenance.
+\section{Failure Analysis and Limitations}
 
-\subsection{What the cases actually support}
-\paragraph{Useful local contrast.}
-The cashew line annotation and chipped candle rim overlap strong responses and produce correct image decisions. Additional hotspots remain, showing why image-level correctness and precise segmentation must be assessed separately.
 
-\paragraph{Weak localized evidence.}
-The narrow candle annotation (033.JPG) has score 0.130471 below 0.188156 and no thresholded GT-pixel coverage. The tiny capsule dot is visible in the original detail but barely represented in the map. Patch resolution and descriptor sensitivity are plausible mechanisms; the crop intervention tests related changes without identifying a unique cause.
+Figure~\ref{fig:cases} separates image decisions from localization. On candle/033 the image score (0.1305) falls below its cutoff (0.1882) and no annotated pixel crosses the pixel cutoff. On pipe\_fryum/050 and cashew/063 the annotated spots trigger local alarms even as the image passes inspection. Normal pcb1/0920 and pcb2/0024 show responses on background marks near the board. A missed pcb4 defect occupies 3.159\% of the image, so size alone cannot explain every miss.
 
-\paragraph{Local response but missed image decision.}
-The pipe\_fryum spot (050.JPG) and cashew spot (063.JPG) have thresholded coverage of their small GT masks, yet their image scores stay below their image thresholds. This directly demonstrates that pixel and image operating points differ. High local response or pixel recall alone does not ensure whole-image rejection.
+The repository includes a 48-case gallery (24 successes and 24 errors across twelve categories) and a 12-case printable selection. Successes use the median absolute decision margin within each category and outcome. Errors follow a category-balanced catalog. These examples explain individual decisions; the rates in the tables use the complete test split.
 
-\paragraph{Normal/background responses and structural misses.}
-Normal PCB images 0920.JPG (pcb1) and 0024.JPG (pcb2) show strong responses on background marks next to the board. Normal candle surfaces and product contours also trigger alarms. Conversely, pcb4/088.JPG has a 3.159\% annotated region and still fails, so tiny area cannot explain all misses. These are visible symptoms. Attributing them specifically to lighting, pose, or a physical defect mechanism would require controlled acquisition or additional interventions.
-
-\section{Reproducibility and Limitations}
-Audits cover 624 distinct configurations. They verify the 456 original runs, 108 crop runs, and 72 stress tests, including twelve reproduced settings. Stress checks match image IDs, normal references, and clean thresholds. The scripts regenerate results, annotated panels, the offline gallery with source IDs and ROIs, and the 12-case PDF.
-
-Reported adaptations include square resizing, top-tail rounding, and 256-pixel mask evaluation. Archived maps are FP16, while headline metrics use FP32 before storage. The crop system reuses archived global test maps and recomputes calibration maps; this small precision difference is disclosed. Crop/bank experiments use the same benchmark for exploration, not independent model-selection validation. Three reference selections and within-set calibration resampling do not quantify new-factory uncertainty.
-
-Additional encoding and a larger bank increase cost. The method still misses tiny defects and introduces new errors. Real captures under changed illumination and viewpoints, operating-point validation, and selective prediction remain future work.
+The crop design and follow-ups were explored on the same benchmark. The reference SDs, calibration draws and within-test bootstrap intervals describe different sources of variation and none samples a new factory. Headline pixel metrics use FP32 before archival; the crop system reuses archived FP16 global test maps and recomputes calibration maps. Independent production batches, measured reviewer accuracy and end-to-end latency would be needed to set a deployment policy.
 
 \section{Conclusion}
-Frozen patch retrieval outperforms our classical and reconstruction baselines. Matched crop views and a larger normal bank improve average detection and localization. Per-image comparisons reveal remaining misses and new false alarms, while the controls show why finer queries need matching normal views.
+On VisA, local crops improve aggregate detection and localization when the normal bank contains corresponding views. Their benefit varies with the product and defect size, and each reference selection introduces new misses alongside the recovered ones. Reporting these transitions, the automatic miss rate and the review workload makes the operating cost of any proposed improvement visible.
 
-\clearpage
+\FloatBarrier
+\balance
 {\small
 \bibliographystyle{ieeenat_fullname}
 \bibliography{references}

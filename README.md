@@ -4,7 +4,7 @@
 
 Given a few defect-free examples of a product, our system scores a test image, makes an **OK/NG** decision and localizes suspicious regions. We evaluate all 12 VisA categories, comparing classical and reconstruction baselines with frozen DINOv2 patch retrieval and AnomalyCLIP. Our extension matches four overlapping crops against an expanded bank of normal views.
 
-[Final report](report/main.pdf) · [Recorded demo and example outputs](assets/demo/README.md) · [Visual casebook](results/final_visuals/Final_Visual_Casebook.pdf) · [Reproduction instructions](docs/REPRODUCIBILITY.md)
+[Final report](report/main.pdf) · [Inspection pipeline](report/figures/inspection_pipeline.png) · [Recorded demo and example outputs](assets/demo/README.md) · [Visual casebook](results/final_visuals/Final_Visual_Casebook.pdf) · [Reproduction instructions](docs/REPRODUCIBILITY.md)
 
 ![Frozen patch encoder, global and crop memory banks, and image and pixel readouts for a PCB test image](report/figures/model_architecture.png)
 
@@ -17,9 +17,15 @@ Eight normal references and 64 additional normal calibration images are used per
 | Global DINO | 92.72 | 42.80 | 5.41 | 30.14 |
 | Global DINO + four crops and expanded bank | 93.99 | 45.05 | 4.89 | 25.31 |
 
-The crop detector recovered some small defects but also introduced new misses. Figure 4 of the report shows one example of each. The [paired decisions](results/final_visuals/image_diagnostics.csv), [crop and bank comparisons](results/final_visuals/method_summary.csv) and [runtime and peak-memory measurements](results/final_visuals/crop_runtime.csv) support a closer inspection. To browse the 48 reviewed successes and failures, open the [gallery](results/final_visuals/index.html) in a browser from a local checkout.
+The crop detector recovered some small defects but also introduced new misses. The [paired examples](report/figures/report_crop_pair.png) show one case of each. The [paired decisions](results/final_visuals/image_diagnostics.csv), [crop and bank comparisons](results/final_visuals/method_summary.csv) and [runtime and peak-memory measurements](results/final_visuals/crop_runtime.csv) support a closer inspection. To browse the 48 reviewed successes and failures, open the [gallery](results/final_visuals/index.html) in a browser from a local checkout.
 
 We also tested the global baseline on single objects, multiple-instance products and circuit boards, retaining each category's clean thresholds under darkening and blur. The [domain results](results/domain_robustness/summary.csv) report AUROC, false alarms and missed defects. See the [evaluation protocol](docs/PROTOCOL.md) for splits and metrics.
+
+## Follow-up experiments
+
+The [spatial pooling study](docs/INSTANCE_POOLING.md) reruns the global detector on four multiple-instance categories and all three reference selections. The local 2 × 2 rule lowers the macro false-alarm rate from 4.50% to 2.86%, while the miss rate rises from 41.00% to 44.25%. [Scores and paired outcomes](results/instance_pooling/) are included.
+
+The [selective-inspection study](results/selective_inspection/README.md) compares the whole-image and five-view detectors on the same 2,162 clean test images from reference selection 0. With a fixed 1.20× review band, the five-view detector deferred 577 images. Automatically accepted defects fell from 312 to 156 of 1,200. The study reports the trade-off at all five band widths and compares each with random review at equal workload. Reviewer outcomes were unobserved.
 
 ## Run the demo
 
