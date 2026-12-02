@@ -1,0 +1,2 @@
+# This frozen protocol is identified by its original byte-level SHA-256 in each run.
+docs/CROP_BLUR_PROTOCOL.json -text whitespace=cr-at-eol
