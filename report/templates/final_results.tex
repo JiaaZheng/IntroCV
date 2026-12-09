@@ -22,9 +22,20 @@ The mean miss rate across the four multiple-instance categories stays at 41.00\%
 \end{figure*}
 
 \subsection{Retrieval cost and memory}
-The global and expanded banks contain 96 and 480 MiB of descriptors, respectively. Four extra encodings cost @@CROP_FEATURE_MS@@ ms per image in the measured extraction pipeline, including decoding and cache writes. Local search and map merging take a further @@CROP_SCORE_MS@@ ms, excluding the global branch and mask preparation. Table~\ref{tab:memory} measures cached search separately. End-to-end online latency requires a separate measurement. Removing PCA masking reduces global image AUROC to 89.51\%.
+Template and autoencoder timings start with decoded images (Table~\ref{tab:resources}). The autoencoder peak includes training. CLIP includes image loading. DINO extraction includes decoding and cache writes. Its search rows time foreground masking and nearest-neighbor lookup. Crop search includes map merging and starts with cached global predictions and masks. Fusion uses saved DINO and CLIP outputs. Its records cover only the DINO branch.
+
+@@RESOURCE_TABLE@@
+
+@@PAIRED_RUNTIME@@
+
+Five-view inference holds both banks, with 96 MiB of global descriptors and a 480 MiB expanded bank, totaling 576 MiB. Table~\ref{tab:memory} isolates the effect of compression on global search over all 1,024 patches. Removing foreground masking reduces global image AUROC to 89.51\%.
 
 @@MEMORY_TABLE@@
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.82\textwidth]{figures/report_success_failure.png}
+\caption{Global DINO outcomes for reference selection zero. Left to right: image, annotated detail, response detail and thresholded pixel prediction. Cyan indicates the ground-truth boundary. The example zooms use annotations or a response peak for illustration only. VisA~\cite{visa}, CC BY 4.0.}\label{fig:cases}
+\end{figure*}
 
 \subsection{Thresholds under limited calibration and blur}
 @@CALIBRATION_TABLE@@
@@ -38,23 +49,18 @@ We reran both detectors on the same 2,162 test images using reference selection 
 
 @@FIVE_VIEW_BLUR_STUDY@@
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.88\textwidth]{figures/report_success_failure.png}
-\caption{Global DINO outcomes for reference selection zero. Left to right: image, annotated detail, response detail and thresholded pixel prediction. Cyan indicates the ground-truth boundary. The example zooms use annotations or a response peak for illustration only. VisA~\cite{visa}, CC BY 4.0.}\label{fig:cases}
-\end{figure*}
-
 \section{Follow-up Experiments}
 \subsection{Can local pooling recover multi-instance defects?}
 @@POOLING_STUDY@@
 
 \subsection{How much inspection can be deferred to review?}
-On the published clean scores from reference selection zero, we allow three outcomes. For category cutoff $\tau$ and a fixed factor $f$, scores $S\leq\tau/f$ are accepted automatically, scores $S>f\tau$ are rejected automatically, and the intervening items go to review. At $f=1$ this reproduces the original binary decisions. We evaluated five fixed factors from 1.00 to 1.50 on the same 2,162 images for both detectors.
+Both detectors use the same 2,162 clean images from selection zero. For category cutoff $\tau$, we accept $S\leq\tau/f$, reject $S>f\tau$, and review the rest. Five fixed factors span 1.00 (binary inspection) to 1.50.
 
 @@REVIEW_STUDY@@
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{figures/selective_review.pdf}
-\caption{Review workload and remaining automatically accepted defects, clean VisA, reference selection zero. Each point uses a fixed band factor. The dashed comparison defers the same number of items uniformly at random within each category. The miss-rate denominator includes all defects, including those sent for review.}\label{fig:review}
+\caption{Automatic misses as a share of all defects, including those sent for review. Each point uses one band factor. Dashed lines show random review at the same workload within each category.}\label{fig:review}
 \end{figure}
 
 \section{Failure Analysis and Limitations}
@@ -62,12 +68,12 @@ On the published clean scores from reference selection zero, we allow three outc
 
 Figure~\ref{fig:cases} separates image decisions from localization. On candle/033 the image score (0.1305) falls below its cutoff (0.1882) and no annotated pixel crosses the pixel cutoff. On pipe\_fryum/050 and cashew/063 the annotated spots trigger local alarms even as the image passes inspection. Normal pcb1/0920 and pcb2/0024 show responses on background marks near the board. A missed pcb4 defect occupies 3.159\% of the image, so size alone cannot explain every miss.
 
-The repository includes a 48-case gallery (24 successes and 24 errors across twelve categories) and a 12-case printable selection. Successes use the median absolute decision margin within each category and outcome. Errors follow a category-balanced catalog. The tables report rates on the full test split.
+The 48-case gallery pairs 24 median-margin successes with 24 errors from a category-balanced catalog. Each reviewed error has an observation and a proposed explanation. Aggregate rates use the full test split.
 
-The crop design and follow-ups were explored on the same benchmark. The reference SDs, calibration draws and within-test bootstrap intervals describe different sources of variation and none samples a new factory. Headline pixel metrics use FP32 before archival; the crop system reuses archived FP16 global test maps and recomputes calibration maps. Independent production batches, measured reviewer accuracy and end-to-end latency would be needed to set a deployment policy.
+The crop design and follow-ups were explored on the same benchmark. The reference SDs, calibration draws and within-test bootstrap intervals all use existing VisA categories. Headline pixel metrics use FP32 before archival. The crop system reuses archived FP16 global test maps and recomputes calibration maps.
 
 \section{Conclusion}
-On VisA, local crops improve aggregate detection and localization when the normal bank contains corresponding views. Their benefit varies with the product and defect size, and each reference selection introduces new misses alongside the recovered ones. Reporting these transitions, the automatic miss rate and the review workload makes the operating cost of any proposed improvement visible.
+On VisA, local crops improve aggregate detection and localization when the normal bank contains corresponding views. Their benefit varies with product and defect size, and each reference selection introduces new misses alongside the recovered ones. To assess deployment, we would repeat the paired comparison on independent production batches, measure end-to-end latency on the inspection line and have reviewers label deferred items to estimate the final miss rate.
 
 \FloatBarrier
 \balance

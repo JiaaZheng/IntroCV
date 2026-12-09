@@ -124,6 +124,48 @@ def memory_table(efficiency, original):
                  "tab:memory", ["Bank", "MiB", "Search ms", "AUROC", "Pixel AP"], rows)
 
 
+def resource_table(runs, crops):
+    clean = runs[runs.corruption.eq("clean") & runs.shot.isin([0, 8])]
+    rows = []
+
+    def add(label, times, peaks=None):
+        if times.isna().any() or times.empty or (peaks is not None and peaks.isna().any()):
+            raise ValueError(f"Incomplete resource measurements for {label}")
+        rows.append([label, f"{times.mean():.2f}", "---" if peaks is None else f"{peaks.max():.1f}"])
+
+    for method, label in [("template", "Template + ECC"), ("autoencoder", "Autoencoder"),
+                          ("AnomalyCLIP", "AnomalyCLIP")]:
+        data = clean[clean.method.eq(method)]
+        add(label, data.inference_ms_per_image, data.peak_gpu_mb)
+    for method, label in [("AnomalyDINO-last", "Global search + mask"),
+                          ("AnomalyDINO-multi", "Multi-layer search + mask")]:
+        data = clean[clean.method.eq(method)]
+        if method == "AnomalyDINO-last":
+            add("DINO feature extraction", data.feature_ms_per_image, data.peak_gpu_mb_feature)
+        add(label, data.scoring_ms_per_image + data.masking_ms_per_image, data.peak_gpu_mb_scoring)
+    add("Four crop encodings", crops.crop_feature_ms_per_image)
+    add("Crop searches + merge", crops.crop_scoring_and_merge_ms_per_image, crops.peak_gpu_mb)
+    return table(
+        "Clean test runs on RTX 4090 GPUs. Time is the mean per image across category runs. "
+        "Peak is the largest recorded PyTorch CUDA allocation across runs for the indicated stage. "
+        "The dash marks an unrecorded peak.",
+        "tab:resources", ["Method or stage", "ms/image", "Peak MiB"], rows,
+    )
+
+
+def paired_runtime_finding(root):
+    profile = unique_index(pd.read_csv(root / "results/inspection_runtime/summary.csv"), ["method"])
+    global_view, five_views = profile.loc["global"], profile.loc["five_view"]
+    return (
+        f"On an RTX 4060 Laptop GPU, we timed both detectors on the same {int(global_view.images)} cashew images "
+        f"({int(global_view.repeats)} warmed passes, one image at a time). From file decoding to the image score "
+        f"and final pixel map, the global detector averaged {global_view.total_ms:.1f} ms and five views "
+        f"averaged {five_views.total_ms:.1f} ms. Peak allocated GPU memory, including the encoder and resident "
+        f"banks, was {global_view.peak_allocated_mib:.1f} and {five_views.peak_allocated_mib:.1f} MiB, respectively. "
+        "These timings exclude reference setup, calibration and the user interface."
+    )
+
+
 def calibration_table(draws):
     means = draws.groupby(["calibration_n", "repeat"])[["test_fpr", "test_fnr"]].mean()
     estimates = means.groupby(level="calibration_n").agg(["mean", "std"])
@@ -182,8 +224,8 @@ def five_view_blur_study(root):
         "Recalibrating on blurred normals changes "
         f"false alarms from {int(crop_blur.fp)} to {int(matched.fp)} among 962 normals and "
         f"missed defects from {int(crop_blur.fn)} to {int(matched.fn)} among 1,200 defects. "
-        "This trade-off assumes the new imaging condition is known well enough to supply "
-        "representative calibration images. The clean rerun reproduces "
+        "This calibration requires normals representative of the blur. "
+        "The clean rerun reproduces "
         f"{decisions - mismatches:,} of {decisions:,} archived image decisions across both detectors."
     )
     return grid + "\n\n" + finding
@@ -323,6 +365,8 @@ def render_manuscript(root, original):
         "MAIN_TABLE": main_table(original, crop),
         "CATEGORY_TABLE": category_table(pd.read_csv(source / "method_metrics.csv"), categories),
         "MEMORY_TABLE": memory_table(pd.read_json(root / "results/isolated_efficiency.json"), original),
+        "RESOURCE_TABLE": resource_table(pd.read_csv(root / "results/all_runs.csv"), runtime),
+        "PAIRED_RUNTIME": paired_runtime_finding(root),
         "CROP_ABLATION_TABLE": bank_control_table(all12),
         "CALIBRATION_TABLE": calibration_table(pd.read_csv(source / "calibration_draws.csv")),
         "DOMAIN_FINDING": domain_finding,
@@ -337,8 +381,6 @@ def render_manuscript(root, original):
         "LARGE_BASE": pct(sizes["baseline", "Large >2%"]), "LARGE_CROP": pct(sizes["crops", "Large >2%"]),
         "RESCUED": f"{changes.rescued_FN:.1f}", "NEW_MISSES": f"{changes.new_FN:.1f}",
         "REMOVED_FP": f"{changes.removed_FP:.1f}", "NEW_FP": f"{changes.new_FP:.1f}",
-        "CROP_FEATURE_MS": f"{runtime.crop_feature_ms_per_image.mean():.2f}",
-        "CROP_SCORE_MS": f"{runtime.crop_scoring_and_merge_ms_per_image.mean():.2f}",
     }
     body = "\n".join((templates / name).read_text(encoding="utf-8") for name in ["final_body.tex", "final_results.tex"])
     for key, value in values.items():

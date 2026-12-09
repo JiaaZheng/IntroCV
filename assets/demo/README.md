@@ -28,6 +28,8 @@ Open `http://127.0.0.1:7860` in a browser, select the product category, choose a
 
 ## Export the submission
 
+The [ready-to-submit archive](../../anomaly_demo.zip) contains the recording, example outputs and attribution.
+
 From the repository root, the following command packages the published video, all six outputs, this guide, and the third-party notices. It uses the Python standard library and works without model weights, a GPU or internet access.
 
 ```bash

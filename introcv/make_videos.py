@@ -103,7 +103,10 @@ def main():
                 info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
                 info.create_system = 3  # Unix permission convention on all platforms.
                 info.external_attr = 0o100644 << 16
-                packed.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)
+                content = path.read_bytes()
+                if path.suffix in {".md", ".txt", ".json"}:
+                    content = content.replace(b"\r\n", b"\n")
+                packed.writestr(info, content, compress_type=ZIP_DEFLATED)
         with ZipFile(archive) as packed:
             bad_file = packed.testzip()
             if bad_file:

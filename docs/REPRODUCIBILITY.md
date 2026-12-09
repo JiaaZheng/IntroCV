@@ -61,6 +61,8 @@ python -m introcv.analyze_crop_blur_sizes
 python -m introcv.plot_crop_blur
 ```
 
+To repeat the paired runtime measurement after GPU setup, run `python -m introcv.benchmark_inspection --output artifacts/inspection_runtime` from the project root. The measured scope starts at the image file and ends at the final score and pixel map. The [benchmark record](../results/inspection_runtime/README.md) gives the exact sample, warm-ups, hardware, peak-memory definition and comparison against archived predictions.
+
 ## Report-only checkout
 
 Open the [report](../report/main.pdf), [casebook](../results/final_visuals/Final_Visual_Casebook.pdf), and published tables directly. With pandas and matplotlib installed, the following commands rebuild the source from those tables and compile the PDF. Model weights, original VisA images, and the GPU runtime are unnecessary for this step.
