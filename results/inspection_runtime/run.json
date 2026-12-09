@@ -1,0 +1,24 @@
+{
+  "category": "cashew",
+  "selection": 0,
+  "reference_ids": [
+    "cashew/Data/Images/Normal/403.JPG",
+    "cashew/Data/Images/Normal/464.JPG",
+    "cashew/Data/Images/Normal/424.JPG",
+    "cashew/Data/Images/Normal/456.JPG",
+    "cashew/Data/Images/Normal/064.JPG",
+    "cashew/Data/Images/Normal/243.JPG",
+    "cashew/Data/Images/Normal/438.JPG",
+    "cashew/Data/Images/Normal/038.JPG"
+  ],
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "python": "3.12.0",
+  "os": "Windows",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "numpy": "1.26.4",
+  "opencv": "4.11.0",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "dinov2": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "anomaly_dino": "dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0"
+}

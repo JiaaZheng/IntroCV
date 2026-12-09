@@ -25,6 +25,7 @@ __pycache__/
 *.tar
 *.tar.gz
 *.zip
+!/anomaly_demo.zip
 *.bundle
 *.aiff
 *.wav

@@ -6,6 +6,8 @@ Given a few defect-free examples of a product, our system scores a test image, m
 
 [Final report](report/main.pdf) · [Inspection pipeline](report/figures/inspection_pipeline.png) · [Recorded demo and example outputs](assets/demo/README.md) · [Visual casebook](results/final_visuals/Final_Visual_Casebook.pdf) · [Reproduction instructions](docs/REPRODUCIBILITY.md)
 
+[Project changes and course requirements](docs/PROJECT_AUDIT.md) · [Download the submission demo ZIP](anomaly_demo.zip)
+
 ![Frozen patch encoder, global and crop memory banks, and image and pixel readouts for a PCB test image](report/figures/model_architecture.png)
 
 ## Results
